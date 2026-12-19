@@ -39,10 +39,12 @@
 - [x] 以 1440、1024、768、390、320 像素寬檢查場景。另逐一檢查 57 張新增卡片與 19 地手機版遊戲按鈕、Chrome 本機國語朗讀啟停。靜態子目錄 /demo-repo/ 下 22 地的景點、物產與遊戲重整通過。
 - 未逐句人工驗聽、未做 iOS Safari 實機驗收。網站保留本機預覽，尚未部署。
 
-## Phase 5　驗收與發佈準備（本機完成）
+## Phase 5　驗收與發佈（已上線）
 - [x] Vitest、Playwright Chromium/WebKit，三示範及一離島全流程、全縣市、深連結與例外
 - [x] 五種尺寸、200% 文字、焦點、觸控、語音降級、載入效能及素材最佳化
 - [x] 根站及子路徑無 fallback 靜態測試、dist 檢查、GitHub Actions、Pages 設定及排錯說明
-- [ ] 經授權後才推送與驗證公開網址
+- [x] 推送 main 並驗證 GitHub Pages 公開網址
 
-2026-12-20　完成 npm ci、lint、型別檢查、內容驗證、10 項單元測試、78 項瀏覽器測試（Chromium、WebKit、Firefox 各 26 項）、正式建置與唯讀產物檢查。五種尺寸及 200% 字級通過。手機及桌機首頁資源量分別減少 59.5% 和 46.9%。根站和 /demo-repo/ 靜態重整通過，另以 /BeautyTW/ 在乾淨目錄建置。Actions 工作流程通過 actionlint，未連結遠端儲存庫、推送或公開發佈。詳見[驗收紀錄](docs/verification.md)和[部署設定](README.md#github-pages-首次設定)。
+2026-12-20　完成 npm ci、lint、型別檢查、內容驗證、10 項單元測試、78 項瀏覽器測試（Chromium、WebKit、Firefox 各 26 項）、正式建置與唯讀產物檢查。五種尺寸及 200% 字級通過。手機及桌機首頁資源量分別減少 59.5% 和 46.9%。根站和 /demo-repo/ 靜態重整通過，另以 /BeautyTW/ 在乾淨目錄建置。Actions 工作流程通過 actionlint，初次本機驗收時尚未公開發佈。詳見[驗收紀錄](docs/verification.md)和[部署設定](README.md#github-pages-首次設定)。
+
+2026-12-20　[GitHub Actions](https://github.com/mikellai/BeautyTaiwan/actions/runs/50511075716) 於 f0795c7 建置及部署成功。[正式站](https://mikellai.github.io/BeautyTaiwan/) 回傳 HTTP 200。Chromium 桌機及 WebKit 手機尺寸實測嘉義縣景點重整、接鐵軌、蓋章、護照重整及金門遊戲載入通過。
