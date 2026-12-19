@@ -1,0 +1,144 @@
+dialog.settings {
+  width: min(94vw, 520px);
+  max-height: 94dvh;
+}
+.settings h2,
+.parents h3 {
+  color: #12655c;
+}
+.settings .option,
+.settings .adults {
+  display: flex;
+  align-items: center;
+  justify-content: start;
+  gap: 12px;
+  width: 100%;
+  background: #edf4e2;
+  padding: 6px 16px;
+  margin: 9px 0;
+  color: #23473c;
+  font-size: 1.125rem;
+}
+.settings .option span,
+.settings .adults svg:last-child {
+  margin-left: auto;
+}
+.settings .option span {
+  font-size: 1rem;
+}
+.settings .option i {
+  display: flex;
+  align-items: center;
+  background: #776c5e;
+  width: 60px;
+  height: 34px;
+  border-radius: 30px;
+  padding: 3px;
+  box-shadow: inset 0 2px 3px #31251e5c;
+  position: relative;
+}
+.settings .option i:after {
+  content: "";
+  background: ivory;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  box-shadow: 0 2px 1px #282d232e;
+}
+.settings .option[aria-checked="true"] i {
+  background: #14836c;
+  justify-content: flex-end;
+}
+.settings .option i svg {
+  position: absolute;
+  left: 5px;
+  color: white;
+  width: 21px;
+}
+.settings .adults {
+  background: #fff0c3;
+  margin: 14px 0 0;
+  color: #703b17;
+}
+.sample {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: #dbf4ff;
+  border-radius: 22px;
+  color: #164d6c;
+  padding: 10px;
+  margin-bottom: 16px;
+}
+.sample img {
+  width: 64px;
+}
+.sample ruby,
+.reading ruby {
+  margin: 0 0.3em;
+}
+.sample rt,
+.reading rt {
+  font-size: 0.75rem;
+}
+.sample div {
+  line-height: 2.1;
+  font-size: 1.1875rem;
+  text-align: center;
+}
+.parents p {
+  font-weight: 500;
+  margin: 8px 0;
+}
+.parents a {
+  color: #145487;
+}
+.settings .erase {
+  display: flex;
+  margin: 18px auto 8px;
+  padding: 8px 14px;
+  background: #ffe3d6;
+  color: #942d1a;
+}
+.confirm {
+  text-align: center;
+}
+.confirm img {
+  width: 110px;
+}
+@media (max-width: 510px) {
+  .sample img {
+    display: none;
+  }
+  .settings section {
+    padding: 0 12px 12px;
+  }
+  .settings .option {
+    gap: 6px;
+    padding: 7px 10px;
+  }
+  .sample div {
+    font-size: 1.0625rem;
+  }
+  .sample ruby {
+    margin: 0 0.24em;
+  }
+}
+.largeText .settings .option,
+.largeText .settings .adults {
+  padding: 8px;
+  gap: 6px;
+  line-height: 1.25;
+}
+.largeText .option i,
+.largeText .option > svg,
+.largeText .sample img {
+  display: none;
+}
+.largeText .option span {
+  flex: none;
+}
+.largeText .sample {
+  line-height: 2.4;
+  padding: 8px 12px;
+}

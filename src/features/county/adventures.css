@@ -1,0 +1,688 @@
+.adventure {
+  display: grid;
+  grid-template-columns: 100%;
+  gap: 15px;
+  min-width: 0;
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  border: none;
+  --rim: inset 0 3px white, 0 4px #dec497, 0 6px 8px #57341a21;
+}
+.adventure > .primary {
+  justify-self: center;
+}
+.adventure .primary:disabled {
+  color: #715f4e;
+  filter: saturate(0.2);
+}
+.toyStage {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  border-radius: 24px;
+  width: 100%;
+  aspect-ratio: 2;
+  min-height: 196px;
+  background: #84ced7;
+  box-shadow: inset 0 3px 8px #12365750;
+}
+.toyStage:before {
+  content: "";
+  position: absolute;
+  inset: -4px;
+  background: var(--view) center/cover;
+  filter: blur(2px);
+  z-index: -2;
+}
+.adventure img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  filter: drop-shadow(0 5px 3px #51290746);
+  pointer-events: none;
+}
+.pickRow,
+.controls4,
+.swatches,
+.recipe,
+.record,
+.tally4 {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+}
+.pickRow button,
+.controls4 button:not(.primary),
+.swatches button {
+  background: linear-gradient(#fffdf7, #ffebc3);
+  border: 3px solid #fff;
+  box-shadow: var(--rim);
+  padding: 4px;
+  border-radius: 20px;
+}
+.pickRow button {
+  position: relative;
+  flex: 1;
+  height: clamp(76px, 13vw, 102px);
+  min-width: 0;
+}
+.pickRow button:disabled {
+  opacity: 0.52;
+  box-shadow: none;
+}
+.adventure button[aria-pressed="true"] {
+  border-color: #086e70;
+  box-shadow:
+    0 4px #086e70,
+    inset 0 0 0 2px white;
+  background: #adf3de;
+}
+.controls4 button {
+  padding: 4px 12px;
+  min-width: 26%;
+  min-height: 52px;
+  font-size: 1.125rem;
+}
+.adventure .tick,
+.mark,
+.garden .obj > .lucide-flower-2 {
+  border-radius: 50%;
+  background: #107758;
+  color: white;
+  border: 3px solid white;
+  box-shadow: 0 2px 4px #41201766;
+  display: grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  padding: 3px;
+}
+.mark {
+  background: #175b9c;
+  color: #ffe24e;
+}
+.mark.m1 {
+  background: #b42853;
+  color: #ffabc1;
+}
+.mark.m2 {
+  background: #ffdc75;
+  color: #bb4200;
+}
+.mark svg {
+  fill: currentColor;
+  width: 100%;
+  height: 100%;
+}
+.adventure .tick,
+.matching .mark,
+.pickRow img + .mark,
+.airport .obj .mark,
+.garden .obj > .lucide-flower-2 {
+  position: absolute;
+  top: 5%;
+  right: 5%;
+}
+.matching .dropZone .mark:first-child {
+  position: static;
+  width: 50px;
+  height: 50px;
+}
+.adventure .tick {
+  right: auto;
+  left: 5%;
+  z-index: 2;
+}
+.lanternWall {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #572459;
+}
+.lanternWall:before {
+  filter: brightness(0.57);
+}
+.lamp {
+  position: relative;
+  width: 30%;
+  height: 72%;
+  filter: drop-shadow(0 0 18px orange);
+}
+.lamp .mark {
+  position: absolute;
+  inset: 0;
+  margin: auto;
+}
+.lanternWall:not(.hung) .lamp:nth-child(even) {
+  visibility: hidden;
+}
+.rope {
+  position: absolute;
+  top: 15%;
+  height: 5px;
+  width: 100%;
+  background: #843520;
+  box-shadow: 0 2px #ffda9b;
+}
+.destinations {
+  position: absolute;
+  inset: 38% 5% 8%;
+  display: flex;
+  gap: 4%;
+}
+.dropZone {
+  position: relative;
+  flex: 1;
+  border: 4px dashed #fffcda;
+  background: #154770bf;
+  box-shadow: 0 6px #64412c85;
+  padding: 2px;
+}
+.dropZone:disabled {
+  border: 4px solid white;
+  background: #b6f3db;
+}
+.lifter {
+  width: 36%;
+  height: 38%;
+  margin: auto;
+  animation: toyPop 0.45s;
+}
+.type-glass .destinations {
+  inset: 16% 5%;
+  border-radius: 24px;
+  background: #79452d;
+  border: 6px solid #f7bc68;
+  padding: 2%;
+  gap: 2%;
+}
+.type-glass .dropZone {
+  background: #12365a;
+  border: 0;
+  box-shadow: none;
+  border-radius: 14px;
+}
+.pane,
+.rocks {
+  width: 100%;
+  height: 100%;
+}
+.pane {
+  color: white;
+  fill: #14b7b8;
+  filter: drop-shadow(1px 3px 2px #2355848c);
+}
+.pane.color1 {
+  fill: #fbac2f;
+}
+.pane.color2 {
+  fill: #ee6885;
+}
+.pane.blank {
+  fill: #7fbcde44;
+  stroke-dasharray: 2 2;
+}
+.type-weir:before,
+.coast:before {
+  background:
+    linear-gradient(transparent, #1d90b9 49%, #42d4c4),
+    var(--view) center/cover;
+}
+.hearts,
+.type-weir .destinations {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.type-weir .dropZone {
+  position: absolute;
+  width: 27%;
+  height: 42%;
+  background: #00527c55;
+  border: 0;
+  box-shadow: none;
+}
+.type-weir .z0 {
+  left: 5%;
+  top: 10%;
+}
+.type-weir .z1 {
+  right: 4%;
+  top: 6%;
+}
+.type-weir .z2 {
+  left: 16%;
+  bottom: 1%;
+}
+.type-weir .dropZone:disabled {
+  background: none;
+}
+.steps button {
+  flex-direction: column;
+  gap: 0;
+  line-height: 1.3;
+}
+.steps img {
+  height: 65%;
+}
+.workshop:after {
+  content: "";
+  position: absolute;
+  inset: 72% 0 0;
+  background: linear-gradient(#ffd891, #e99949);
+  border-top: 5px solid #fff2cc;
+  z-index: -1;
+}
+.recipe,
+.record,
+.tally4 {
+  position: absolute;
+  border-radius: 30px;
+  background: #fffaf0;
+  box-shadow: 0 3px 0 #64361838;
+  padding: 4px 10px;
+  gap: 0;
+  z-index: 1;
+  white-space: nowrap;
+}
+.recipe,
+.record {
+  left: 50%;
+  transform: translateX(-50%);
+  top: 5%;
+}
+.recipe span,
+.record span {
+  display: flex;
+  align-items: center;
+  padding: 2px 5px;
+}
+.recipe .now {
+  background: #ffcf54;
+  border-radius: 20px;
+}
+.recipe svg,
+.record svg {
+  color: #097654;
+  width: 1em;
+}
+.resultToy {
+  height: 70%;
+  width: 62%;
+  position: absolute;
+  bottom: 6%;
+  left: 19%;
+  animation: toyPop 0.36s;
+}
+@keyframes toyPop {
+  from {
+    scale: 0.7;
+    opacity: 0.5;
+  }
+}
+.resultToy.pose0 {
+  animation: waveToy 1s 2 alternate;
+}
+.resultToy.pose1 {
+  animation: nodToy 0.6s 2;
+}
+.resultToy.pose2 {
+  animation: bowToy 1s;
+}
+@keyframes waveToy {
+  25% {
+    rotate: -12deg;
+  }
+  75% {
+    rotate: 12deg;
+  }
+}
+@keyframes nodToy {
+  50% {
+    transform: scaleY(0.85) translateY(9%);
+  }
+}
+@keyframes bowToy {
+  50% {
+    transform: perspective(400px) rotateX(-42deg) translateY(12%);
+  }
+}
+.seek,
+.night,
+.flight,
+.depot {
+  min-height: 260px;
+  aspect-ratio: 1.75;
+}
+.tally4 {
+  left: 3%;
+  top: 4%;
+  gap: 5px;
+  line-height: 1.3;
+}
+.tally4 .mark {
+  height: 30px;
+  width: 30px;
+  border: 0;
+}
+.objects {
+  position: absolute;
+  inset: 22% 5% 6%;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  grid-template-rows: repeat(2, 48%);
+  gap: 4%;
+}
+.obj {
+  position: relative;
+  min-height: 0;
+  min-width: 0;
+  padding: 0;
+  background: #fffbe389;
+  box-shadow: 0 3px #542b1547;
+}
+.obj:disabled img {
+  opacity: 0.24;
+}
+.garden .obj > .lucide-flower-2 {
+  background: #ffe95e;
+  color: #963804;
+}
+.meadow .objects,
+.sheepBody {
+  position: absolute;
+  inset: 6% 0;
+  width: auto;
+  height: 88%;
+  aspect-ratio: 1;
+  margin: auto;
+  display: block;
+}
+.meadow .obj {
+  position: absolute;
+  background: none;
+  box-shadow: none;
+  width: 30%;
+  height: 30%;
+}
+.meadow .o0 {
+  left: 33%;
+  top: 42%;
+}
+.meadow .o1 {
+  left: 41%;
+  top: 12%;
+}
+.meadow .o2 {
+  left: 62%;
+  top: 34%;
+}
+.meadow .obj:disabled img {
+  visibility: hidden;
+}
+.coast .objects {
+  inset: 30% 3% 25%;
+  grid-template-rows: 100%;
+}
+.coast .obj {
+  background: none;
+  box-shadow: none;
+}
+.record {
+  top: auto;
+  bottom: 6%;
+}
+.fan {
+  position: absolute;
+  bottom: 0;
+  height: 94%;
+  aspect-ratio: 1;
+  left: 50%;
+  transform: translateX(-50%);
+}
+.spur {
+  position: absolute;
+  bottom: 30%;
+  height: 53%;
+  left: 40%;
+  width: 20%;
+  transform-origin: bottom;
+  background: repeating-linear-gradient(#6f3a23 0 8px, #a97247 8px 13px);
+  border-inline: 6px solid #2c4150;
+  display: flex;
+  justify-content: center;
+}
+.spur b {
+  background: #fff5ce;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  min-width: 42px;
+  height: 42px;
+  transform: translateY(-65%);
+}
+.spur.aligned {
+  border-color: #1cb98c;
+}
+.spur:last-of-type b,
+.fan .spur:nth-child(3) b {
+  color: #c45019;
+}
+.turn {
+  position: absolute;
+  inset: 44% 24% 4%;
+  border-radius: 50%;
+  background: #ffe1a1;
+  border: 6px solid #99563b;
+  box-shadow: 0 5px 0 #523739;
+  transition: transform 0.4s;
+}
+.turn img {
+  transform: rotate(90deg);
+}
+.turn > div {
+  height: 100%;
+  transition: translate 0.55s;
+}
+.parked {
+  translate: 0 -75%;
+}
+.flight > div:not(.aerostat) {
+  height: 20%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 4%;
+  border-bottom: 2px dashed #fff9;
+}
+.flight span,
+.flight b {
+  display: flex;
+  align-items: center;
+  background: #fff6de;
+  padding: 0 9px;
+  border-radius: 24px;
+}
+.flight .goal {
+  background: #ffef87ac;
+}
+.flight b {
+  color: #804007;
+}
+.aerostat {
+  position: absolute;
+  left: 30%;
+  height: 24%;
+  width: 24%;
+  transition: bottom 0.4s;
+}
+.painting > svg {
+  height: 100%;
+  width: 100%;
+  filter: drop-shadow(0 5px 3px #38211b55);
+}
+.painting path {
+  cursor: pointer;
+}
+.painting path:hover {
+  stroke: white;
+  stroke-width: 3;
+}
+.swatches button {
+  border-radius: 50%;
+  background-image: none;
+  color: white;
+}
+.night:before {
+  background:
+    linear-gradient(#150c4399, #092a58de 52%, #071e40),
+    var(--view) center/cover;
+  filter: none;
+}
+.wave4 {
+  position: absolute;
+  left: 9%;
+  top: 45%;
+  width: 22%;
+  aspect-ratio: 1;
+  max-width: 82px;
+  border-radius: 50%;
+  background: #084994;
+  color: white;
+  border: 3px solid #91ffff;
+  box-shadow:
+    0 0 0 7px #52fffe55,
+    0 0 0 15px #79efff33;
+  font-size: 1.625rem;
+}
+.wave4.w1 {
+  left: 40%;
+  top: 60%;
+}
+.wave4.w3 {
+  left: 70%;
+  top: 31%;
+}
+.wave4:disabled {
+  background: #4ff;
+  box-shadow: 0 0 32px 14px #25f9ff;
+}
+@media (max-width: 600px) {
+  .adventure {
+    font-size: 1rem;
+    gap: 12px;
+  }
+  .controls4,
+  .pickRow,
+  .swatches {
+    gap: 6px;
+  }
+  .controls4 button,
+  .controls4 button:not(.primary) {
+    padding: 2px 5px;
+    font-size: 1rem;
+    gap: 3px;
+  }
+  .controls4 button {
+    flex: 1;
+  }
+  .adventure .tick,
+  .mark,
+  .garden .obj > .lucide-flower-2 {
+    width: 29px;
+    height: 29px;
+    border-width: 2px;
+  }
+  .recipe,
+  .record {
+    font-size: 0.875rem;
+    padding: 3px;
+  }
+  .recipe span,
+  .record span {
+    padding: 1px 2px;
+  }
+  .pickRow button {
+    gap: 3px;
+    border-radius: 16px;
+  }
+}
+
+.adventure .pickRow .pane {
+  filter: drop-shadow(0 3px 2px #195180aa);
+}
+.adventure .toyStage button:focus-visible {
+  outline-color: #ffdb26;
+  outline-offset: -4px;
+}
+.adventure .pickRow button:focus-visible {
+  outline-offset: 0;
+}
+.adventure .matching:not(.type-weir) .dropZone:disabled img {
+  animation: toyPop 0.4s;
+}
+.adventure .type-glass .dropZone:disabled .pane {
+  animation: toyPop 0.4s;
+}
+@media (max-height: 610px) and (orientation: portrait) {
+  .kinmen .painting {
+    min-height: 142px;
+  }
+  .kinmen .mission,
+  .kinmen .adventure {
+    gap: 8px;
+  }
+  .kinmen .guideLine {
+    min-height: 0;
+  }
+  .kinmen .controls4 button {
+    min-height: 48px;
+  }
+  .depot .fan {
+    height: min(94%, 70vw);
+    bottom: 4%;
+  }
+}
+.workshop > .tick {
+  top: auto;
+  bottom: 8%;
+  left: auto;
+  right: 7%;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .world:not(.still) .lamp {
+    transform-origin: 50% 0;
+    animation: swayLamp 4s ease-in-out infinite alternate;
+  }
+  .world:not(.still) .lamp:last-child {
+    animation-delay: -2s;
+  }
+  .world:not(.still) .wave4:not(:disabled) {
+    animation: ebb 3s ease-in-out infinite alternate;
+  }
+  .world:not(.still) .wave4.w2 {
+    animation-delay: -1s;
+  }
+  .world:not(.still) .wave4.w3 {
+    animation-delay: -2s;
+  }
+}
+@keyframes swayLamp {
+  from {
+    rotate: -4deg;
+  }
+  to {
+    rotate: 4deg;
+  }
+}
+@keyframes ebb {
+  to {
+    box-shadow:
+      0 0 0 12px #52fffe33,
+      0 0 0 24px #79efff0a;
+  }
+}

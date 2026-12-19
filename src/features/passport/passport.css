@@ -1,0 +1,548 @@
+dialog.passportBook {
+  background: none;
+  border: 0;
+  box-shadow: none;
+  width: min(96vw, 1020px);
+  max-width: 100%;
+  max-height: 98dvh;
+  overflow: visible;
+  color: #3c3028;
+}
+.passportBook::backdrop {
+  background: #08394f99;
+  backdrop-filter: blur(7px);
+}
+.passportBook section {
+  padding: 0 12px;
+  display: flex;
+  flex-direction: column;
+  height: min(94dvh, 890px);
+}
+.passportBook header {
+  background: none;
+  position: relative;
+  justify-content: start;
+  gap: 16px;
+  padding: 0 0 4px;
+  z-index: auto;
+  color: white;
+}
+.passportBook h2 {
+  font-size: clamp(1.625rem, 4vw, 2.25rem);
+  text-shadow: 0 3px #12435a;
+}
+.tally {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  background: #fff6cc;
+  color: #67401e;
+  border: 2px solid white;
+  padding: 2px 14px;
+  box-shadow: 0 3px #d6b170;
+  border-radius: 30px;
+}
+.tally svg {
+  fill: #ffd13c;
+  color: #ce7726;
+}
+.passportBook header button {
+  margin-left: auto;
+}
+.bookTabs,
+.bookFoot,
+.filter {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 12px;
+}
+.bookTabs button {
+  border-radius: 20px 20px 0 0;
+  background: linear-gradient(#ecfaff, #9bdde6);
+  padding: 4px 26px;
+  color: #164b60;
+  border: 3px solid #d8fdff;
+  border-bottom: 0;
+  font-size: 1.25rem;
+}
+.bookTabs button[aria-pressed="true"] {
+  background: linear-gradient(#ffda78, #ff9c43);
+  color: #5b2e0a;
+  border-color: #fff2ca;
+}
+.binding {
+  padding: 16px;
+  border-radius: 24px;
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  background: linear-gradient(105deg, #1e9a94, #086d76 42%, #138489);
+  box-shadow:
+    inset 0 2px 4px #8fefdb,
+    0 8px 0 #064750,
+    0 15px 30px #03304166;
+}
+.binding:after {
+  content: "";
+  position: absolute;
+  inset: 6px;
+  pointer-events: none;
+  border: 2px dashed #a3e2ccaa;
+  border-radius: 19px;
+}
+.leaves {
+  height: 100%;
+  overflow: auto;
+  border-radius: 12px;
+  background: var(--paper);
+  box-shadow:
+    0 3px #d3bc98,
+    0 6px #f8e6bf,
+    0 8px 6px #093b40;
+  scrollbar-width: thin;
+  animation: appear 0.32s ease-out;
+}
+.spread {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  min-height: 100%;
+}
+.paper {
+  padding: 10px 5% 18px;
+  background: linear-gradient(90deg, #fffdf3 90%, #f6eed8 97%, #d4bf98);
+  display: flex;
+  flex-direction: column;
+}
+.paper + .paper {
+  background: linear-gradient(90deg, #e2ceb0, #faf3dc 4%, #fffdf3 10%);
+}
+.paper h3 {
+  text-align: center;
+  margin: 0 0 8px;
+  color: #256f68;
+  font-size: 1.25rem;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.paper h3:before,
+.paper h3:after {
+  content: "";
+  height: 1px;
+  background: #b9cfc0;
+  flex: 1;
+}
+.passportBook .stamps {
+  flex: 1;
+  grid-template-columns: repeat(3, 1fr);
+  grid-template-rows: repeat(4, 1fr);
+  margin: 0;
+  gap: 8px;
+}
+.passportBook .stamps button {
+  background: none;
+  border: none;
+  color: #635850;
+  gap: 2px;
+  padding: 3px;
+  line-height: 1.35;
+  font-size: 1.0625rem;
+  position: relative;
+}
+.imprint {
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  width: clamp(58px, 9.4dvh, 102px);
+  aspect-ratio: 1;
+  border: 2px dashed #cbbd9e;
+  background: #f6f1e2;
+}
+.imprint svg {
+  width: 64%;
+  height: 64%;
+  stroke-width: 1.1;
+  color: #c4b897;
+}
+.imprint img,
+.imprint > span {
+  width: 86%;
+  height: 86%;
+  background-size: contain;
+  background-position: center;
+  background-repeat: no-repeat;
+  object-fit: contain;
+  min-height: 0;
+}
+.imprint > span {
+  opacity: 0.65;
+  filter: sepia(0.35);
+}
+.passportBook .stamps .available,
+.passportBook .stamps .stamped {
+  color: #155f55;
+}
+.available .imprint {
+  border-color: #2c9c85;
+  background: #e0f6e6;
+}
+.stamped .imprint {
+  border: 5px double #ea8333;
+  background: #fff1bc;
+  transform: rotate(-8deg);
+}
+.passportBook .stamps small {
+  background: #177469;
+  color: white;
+  font-size: 0.875rem;
+  position: absolute;
+  top: 3%;
+  right: 0;
+  padding: 1px 7px;
+  border-radius: 16px;
+}
+.passportBook .stamps .stamped small {
+  background: #a6461f;
+}
+.pageArt {
+  background-position: center;
+  background-size: 63% auto;
+  background-repeat: no-repeat;
+}
+.bookFoot {
+  margin-top: 15px;
+  font-size: 1.125rem;
+  color: white;
+  text-shadow: 0 2px 3px #032836;
+}
+.bookFoot img {
+  height: 58px;
+}
+.filter {
+  margin: 16px auto;
+}
+.filter button,
+.memory button:not(.round),
+.award button {
+  padding: 6px 17px;
+  border-radius: 32px;
+  background: #e3eedc;
+  color: #285746;
+}
+.filter button[aria-pressed="true"] {
+  background: #136e65;
+  color: white;
+}
+.memories,
+.awards {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 18px;
+  padding: 12px 24px 28px;
+}
+.memories button {
+  background: white;
+  flex-direction: column;
+  border: 1px solid #eadfbe;
+  box-shadow: 0 4px 0 #e6d8bc;
+  border-radius: 14px;
+  padding: 10px;
+  gap: 0;
+}
+.memories small {
+  color: #17655a;
+  margin-top: 6px;
+}
+.memories img,
+.landscape,
+.memory > img {
+  width: 100%;
+  height: 130px;
+  object-fit: contain;
+  border-radius: 9px;
+  background-size: 230% auto;
+  background-repeat: no-repeat;
+  background-color: #f9f1d9;
+}
+.memory {
+  max-width: 620px;
+  margin: auto;
+  padding: 18px;
+  text-align: center;
+}
+.memory > .landscape,
+.memory > img {
+  height: clamp(140px, 25vh, 280px);
+  margin-top: 12px;
+}
+.memory h3 {
+  font-size: 1.5rem;
+}
+.reading {
+  line-height: 2.4;
+  text-align: left;
+  margin-top: 16px;
+  font-size: 1.3125rem;
+}
+.emptyAlbum,
+.souvenir {
+  text-align: center;
+  padding: 24px;
+}
+.emptyAlbum img,
+.souvenir img {
+  width: min(45%, 240px);
+  height: clamp(100px, 26vh, 210px);
+  object-fit: contain;
+}
+.souvenir {
+  background: radial-gradient(#fff0b8, transparent 70%);
+  margin: 24px;
+  border: 5px double #dbad42;
+}
+.souvenir h3 {
+  font-size: 1.875rem;
+}
+.awards {
+  grid-template-columns: 1fr 1fr;
+  min-height: 100%;
+  padding: 3%;
+  gap: 18px;
+}
+.award {
+  display: flex;
+  text-align: center;
+  align-items: center;
+  justify-content: center;
+  gap: 4%;
+  background: #f4efde;
+  border: 2px dashed #d2c39f;
+  border-radius: 28px;
+  padding: 16px;
+  font-size: 1rem;
+}
+.award img {
+  width: 42%;
+  filter: saturate(0.15);
+  opacity: 0.62;
+}
+.award h3 {
+  font-size: 1.4375rem;
+  margin: 0 0 7px;
+}
+.award b {
+  display: flex;
+  margin: 12px auto 0;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  background: white;
+  border-radius: 22px;
+  width: max-content;
+  padding: 4px 15px;
+}
+.award.won {
+  background: #fff1be;
+  border-color: #ffab45;
+}
+.award.won img {
+  filter: drop-shadow(0 6px 4px #a2722838);
+  opacity: 1;
+}
+.award.won b {
+  color: #136859;
+}
+.award button {
+  margin-top: 10px;
+}
+@media (max-width: 740px) {
+  .passportBook section {
+    padding: 0 2px;
+    height: 95dvh;
+  }
+  .passportBook header {
+    padding: 0 4px 10px;
+    gap: 10px;
+  }
+  .passportBook h2 {
+    font-size: 1.4375rem;
+  }
+  .tally {
+    font-size: 1rem;
+    padding: 3px 8px;
+  }
+  .bookTabs {
+    gap: 8px;
+  }
+  .bookTabs button {
+    padding: 5px 10px;
+    font-size: 1.0625rem;
+    gap: 5px;
+  }
+  .binding {
+    padding: 12px;
+  }
+  .binding:after {
+    inset: 4px;
+  }
+  .spread {
+    display: block;
+  }
+  .paper,
+  .paper + .paper {
+    background: var(--paper);
+    padding: 12px 5px;
+  }
+  .paper h3 {
+    font-size: 1.0625rem;
+  }
+  .passportBook .stamps {
+    gap: 10px 8px;
+  }
+  .passportBook .stamps button {
+    font-size: 1rem;
+  }
+  .imprint {
+    width: min(18vw, 86px);
+  }
+  .passportBook .stamps small {
+    font-size: 0.75rem;
+    top: -3px;
+  }
+  .bookFoot {
+    font-size: 0.9375rem;
+    gap: 6px;
+    text-align: center;
+  }
+  .bookFoot img {
+    height: 42px;
+  }
+  .memories {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+    padding: 8px;
+  }
+  .memories button {
+    font-size: 1rem;
+    padding: 6px;
+  }
+  .memories img,
+  .memories .landscape {
+    height: 83px;
+  }
+  .awards {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+  .award {
+    padding: 10px;
+  }
+  .award img {
+    width: 35%;
+    max-width: 125px;
+  }
+  .award h3 {
+    font-size: 1.1875rem;
+  }
+  .reading {
+    font-size: 1.125rem;
+  }
+  .memory {
+    padding: 10px;
+  }
+  .filter button {
+    font-size: 1rem;
+    padding: 6px 10px;
+  }
+}
+@media (max-height: 580px) {
+  .bookFoot {
+    display: none;
+  }
+  .passportBook section {
+    padding-bottom: 12px;
+  }
+  .passportBook header button {
+    width: 48px;
+    height: 48px;
+  }
+}
+.stamps button:not(.available) .imprint > span {
+  filter: grayscale(1) sepia(0.75);
+  opacity: 0.38;
+}
+.stamps button:hover .imprint > span,
+.stamps button:focus-visible .imprint > span {
+  filter: none;
+  opacity: 1;
+}
+.largeText .passportBook {
+  overflow: auto;
+  background: #186b78;
+}
+.largeText .passportBook section {
+  height: auto;
+  padding: 10px 4px;
+  line-height: 1.25;
+}
+.largeText .passportBook header {
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.largeText .passportBook header h2 {
+  width: 100%;
+}
+.largeText .bookTabs {
+  gap: 2px;
+}
+.largeText .bookTabs button {
+  padding: 6px 1px;
+  flex: 1;
+}
+.largeText .bookTabs svg {
+  display: none;
+}
+.largeText .spread {
+  display: block;
+}
+.largeText .leaves {
+  height: auto;
+}
+.largeText .paper,
+.largeText .paper + .paper {
+  padding: 6px;
+}
+.largeText .paper .stamps {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 7rem), 1fr));
+  grid-template-rows: auto;
+}
+.largeText .stamps small {
+  position: static;
+}
+.largeText .bookFoot {
+  color: white;
+  padding-top: 16px;
+}
+.largeText .filter {
+  flex-wrap: wrap;
+}
+.largeText .memories,
+.largeText .awards {
+  grid-template-columns: 1fr;
+}
+.largeText .award {
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.largeText .emptyAlbum,
+.largeText .souvenir {
+  padding: 10px;
+  margin: 0;
+}
+.largeText .reading {
+  padding-inline: 0.4em;
+}
+.imprint {
+  max-width: 96%;
+}
