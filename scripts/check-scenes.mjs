@@ -12,6 +12,7 @@ const types = {
   html: "text/html",
   css: "text/css",
   webp: "image/webp",
+  svg: "image/svg+xml",
   txt: "text/plain",
 };
 async function exercise(browser, basePath) {
@@ -57,6 +58,7 @@ async function exercise(browser, basePath) {
     p.on("requestfailed", (r) => errors.push(r.url()));
     await p.goto(base, { waitUntil: "networkidle" });
     await p.locator(".logo").waitFor();
+    await p.locator(".logo").evaluate((img) => img.decode());
     const home = await p.evaluate(() =>
       performance.getEntriesByType("resource").map((r) => r.name),
     );
