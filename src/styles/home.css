@@ -487,6 +487,11 @@ header {
 }
 /* Keep all three islands above the bear and its speech bubble on short desktop windows. */
 @media (min-width: 701px) and (min-height: 541px) and (max-height: 840px) and (orientation: landscape) {
+  .bear span {
+    /* The bear's width is capped by viewport height, so its text must be too. */
+    font-size: clamp(1rem, min(1.5vw, 2.65vh), 1.5rem);
+    padding: 9px 15px;
+  }
   aside {
     top: min(30%, 17vw);
     left: 2%;
