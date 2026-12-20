@@ -15,6 +15,7 @@ export default {
       short: "鵝鑾鼻燈塔",
       x: 49,
       y: 31,
+      cardY: 27,
       labelY: 48,
       story: "白色的圓塔站在海邊。天黑時，燈光能幫船隻辨認方向。",
       source: "https://www.tad.gov.tw/m1.aspx?id=A12-00181&sNo=0001016",

@@ -187,6 +187,7 @@ export interface Spot {
   x: number;
   y: number;
   labelY: number;
+  cardY?: number;
   source: string;
 }
 export interface Food {

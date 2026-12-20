@@ -28,8 +28,11 @@ try {
         const scene = document.querySelector(".scenery");
         const errors = [];
         const initial = scene.scrollLeft;
+        const track = document.querySelector(".cardTrack");
         for (const el of document.querySelectorAll(".world button")) {
           if (!el.offsetWidth) continue;
+          if (el.matches(".postcard"))
+            track.scrollLeft = el.parentElement.offsetLeft - track.offsetLeft;
           if (el.matches(".flag"))
             scene.scrollLeft = el.offsetLeft - scene.clientWidth / 2;
           const { left, top, width, height } = el.getBoundingClientRect();
@@ -40,6 +43,7 @@ try {
           )
             errors.push(el.outerHTML.slice(0, 100));
         }
+        track.scrollLeft = 0;
         scene.scrollLeft = initial;
         return errors;
       });

@@ -51,7 +51,7 @@ test("從清單走遍全臺、收集物產和印章、解鎖環島紀念頁", as
         .filter({ hasText: trip.name })
         .click();
       await click("出發");
-      await expect(p.locator(".flag")).toHaveCount(trip.places.length);
+      await expect(p.locator(".postcard")).toHaveCount(trip.places.length);
       for (let i = 0; i < 2; i++) {
         await click("看清單");
         await p.locator(".localList button").nth(i).click();

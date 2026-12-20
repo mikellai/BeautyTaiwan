@@ -1,3 +1,4 @@
+import { SpotCards } from "./SpotCards";
 import { SpotArt } from "../../components/SpotArt";
 import { useEffect, useState, useRef, lazy, Suspense } from "react";
 import { useParams, useNavigate } from "react-router-dom";
@@ -196,7 +197,12 @@ function Scene({
       behavior: still ? "instant" : "auto",
     });
   return (
-    <div className={"world " + id + (still ? " still" : "")}>
+    <div
+      className={"world " + id + (still ? " still" : "")}
+      style={
+        { "--card-sea": "url(" + art("map/sea") + ")" } as React.CSSProperties
+      }
+    >
       <div
         className="scenery"
         ref={port}
@@ -300,6 +306,15 @@ function Scene({
           {sound ? <Volume2 /> : <VolumeX />}
         </button>
       </div>
+      {!missing && (
+        <SpotCards
+          id={id}
+          guide={guide}
+          seen={v.seen}
+          current={spot ? slug : undefined}
+          open={openSpot}
+        />
+      )}
       {overview && !page && (
         <Dialog
           title={trip.name + "全景"}

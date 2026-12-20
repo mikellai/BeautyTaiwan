@@ -72,7 +72,8 @@ test("手機先玩，無效景點不計，第二個景點才蓋章", async ({ pa
   await button(p, "找景點").click();
   await p.locator(".localList button").first().click();
   await button(p, "再找一個").click();
-  await p.locator(".flag").nth(1).click();
+  await button(p, "下一個景點").click();
+  await p.locator(".postcard").nth(1).click();
   await button(p, "去蓋章").click();
   await expect(p.locator(".seal")).toBeVisible();
   await button(p, "去下一站").click();
@@ -136,4 +137,42 @@ test("鍵盤選擇與重試，三地的卡片可直連", async ({ page: p }) => 
   }
   await p.goto("/#/passport");
   await expect(p.locator(".stamps .stamped img")).toHaveCount(3);
+});
+
+test("手機景點卡一次一張，翻頁不計進度，清單與全景保留目前景點", async ({
+  page: p,
+}) => {
+  await p.setViewportSize({ width: 390, height: 844 });
+  await p.goto("/#/county/new-taipei");
+  const cards = p.locator(".postcard");
+  const pager = p.locator(".cardPager");
+  async function at(index: number) {
+    await expect(pager).toContainText(index + 1 + " / 5");
+    await expect(cards.nth(index)).toBeInViewport({ ratio: 0.98 });
+    await expect(cards.nth((index + 1) % 5)).not.toBeInViewport();
+  }
+  await at(0);
+  await button(p, "上一個景點").click();
+  await at(4);
+  await button(p, "下一個景點").click();
+  await at(0);
+  await button(p, "下一個景點").click();
+  await at(1);
+  await expect(p.locator(".counter")).toContainText("0 / 5");
+  await cards.nth(1).click();
+  await expect(p.locator("dialog h2")).toHaveText("十分老街");
+  await button(p, "再找一個").click();
+  await expect(p.locator(".counter")).toContainText("1 / 5");
+  await button(p, "看清單").click();
+  await p.locator(".localList button").nth(3).click();
+  await button(p, "再找一個").click();
+  await at(3);
+  await p.locator(".overviewButton").click();
+  await button(p, "關閉").click();
+  await at(3);
+  await p.setViewportSize({ width: 844, height: 390 });
+  await at(3);
+  await p.setViewportSize({ width: 1024, height: 768 });
+  await expect(p.locator(".spotCards")).toBeHidden();
+  await expect(p.locator(".flag").first()).toBeVisible();
 });

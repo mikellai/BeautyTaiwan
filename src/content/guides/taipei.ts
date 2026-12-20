@@ -6,6 +6,7 @@ export default {
       short: "台北 101",
       x: 15,
       y: 25,
+      cardY: 19,
       labelY: 40,
       story: "搭電梯到觀景台，看看腳下的城市。馬路上的車子變得像小玩具！",
       source: "https://www.travel.taipei/zh-tw/attraction/details/217",

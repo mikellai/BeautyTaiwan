@@ -25,11 +25,11 @@
 
 | 場景 | 桌機 | 手機 | 小遊戲 |
 |---|---|---|---|
-| 嘉義縣 | [森林鐵道](screens/chiayi-county-1440.webp) | [全景](screens/chiayi-county-390.webp) | [接鐵軌](screens/chiayi-county-390-game.webp) |
-| 臺北市 | [城市天際線](screens/taipei-1440.webp) | [全景](screens/taipei-390.webp) | [比高低](screens/taipei-390-game.webp) |
-| 屏東縣 | [海岸](screens/pingtung-1440.webp) | [全景](screens/pingtung-390.webp) | [海底攝影](screens/pingtung-390-game.webp) |
+| 嘉義縣 | [森林鐵道](screens/chiayi-county-1440.webp) | [景點卡](screens/chiayi-county-390.webp) | [接鐵軌](screens/chiayi-county-390-game.webp) |
+| 臺北市 | [城市天際線](screens/taipei-1440.webp) | [景點卡](screens/taipei-390.webp) | [比高低](screens/taipei-390-game.webp) |
+| 屏東縣 | [海岸](screens/pingtung-1440.webp) | [景點卡](screens/pingtung-390.webp) | [海底攝影](screens/pingtung-390-game.webp) |
 
-遠景、中景和近景在全景插畫內構圖，另疊加蒸汽、海龜、海鳥、景點按鈕和任務條。手機可水平滑動或按箭頭。點縣市名稱上的「看全景」可顯示完整插畫，不疊加景點標籤。關閉後保留原有捲動位置與探索進度。點地標或「看清單」開啟探索卡，已讀地點改為勾選標示。「野餐籃」可收藏及重讀美食。注音預設開啟，可在卡片內切換。各地的進度及印章接入首頁、旅行護照和全島成就。
+遠景、中景和近景在全景插畫內構圖，另疊加蒸汽、海龜、海鳥、景點按鈕和任務條。手機一次顯示一張景點卡，可左右滑動或按箭頭翻頁，點開故事才會計入探索進度。點縣市名稱上的「看全景」可顯示完整插畫，不疊加景點標籤。關閉後保留原有捲動位置與探索進度。點地標或「看清單」開啟探索卡，已讀地點改為勾選標示。「野餐籃」可收藏及重讀美食。注音預設開啟，可在卡片內切換。各地的進度及印章接入首頁、旅行護照和全島成就。
 
 ## Phase 3　旅行護照與設定
 
