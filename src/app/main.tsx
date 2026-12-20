@@ -105,7 +105,8 @@ function Home() {
       const switching = pathname === "/find" || pathname === "/passport";
       if (!switching) {
         opener.current = currentTarget;
-        if (!a) last.current = currentTarget;
+        if (a) update({ selected: null });
+        last.current = currentTarget;
       }
       go(path, { replace: switching });
     };
@@ -163,9 +164,7 @@ function Home() {
       <img
         className="logo"
         fetchPriority="high"
-        srcSet={art("map/logo") + " 450w, " + art("logo") + " 900w"}
-        sizes="(max-width:700px) 48vw, 26vw"
-        src={art("logo")}
+        src={import.meta.env.BASE_URL + "media/wordmark.svg"}
         alt="台灣遊樂園"
       />
       <div className="tools">
@@ -259,7 +258,10 @@ function Home() {
           <button
             ref={panel}
             className="primary"
-            onClick={() => go("/county/" + a.id)}
+            onClick={() => {
+              update({ selected: null });
+              go("/county/" + a.id);
+            }}
           >
             出發
             <ArrowRight />

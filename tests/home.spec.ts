@@ -71,8 +71,9 @@ test("觸控地標、場景、護照與設定", async ({ browser }) => {
     await expect(p.locator(".card h2")).toHaveText(name);
     await p.locator(".card .primary").tap();
     await expect(p.locator(".sceneTop h1")).toContainText(name);
-    await p.locator(".sceneTop button").first().tap();
-    await p.locator(".close").tap();
+    await p.getByRole("button", { name: "回地圖" }).tap();
+    await expect(p.locator(".island")).toBeVisible();
+    await expect(p.locator(".card")).toHaveCount(0);
   }
   await p.locator("aside button").last().tap();
   await expect(p.locator(".card h2")).toHaveText("連江縣");
@@ -201,4 +202,19 @@ test("手機導覽只標亮目前頁面，切換、關閉及返回皆同步", as
     await active("地圖");
   }
   await p.close();
+});
+
+test("瀏覽器返回首頁不重開縣市卡，重新點選仍可出發", async ({ page }) => {
+  await page.locator(".train").click();
+  await page.locator(".card .primary").click();
+  await expect(page.locator(".sceneTop")).toBeVisible();
+  await page.goBack();
+  await expect(page.locator(".island")).toBeVisible();
+  await expect(page.locator(".card")).toHaveCount(0);
+  await page.locator(".train").click();
+  await expect(page.locator(".card h2")).toHaveText("嘉義縣");
+  await page.locator(".passport").click();
+  await page.locator("dialog header button").click();
+  await expect(page.locator("dialog")).toHaveCount(0);
+  await expect(page.locator(".card")).toHaveCount(0);
 });

@@ -308,3 +308,7 @@ npm run test:e2e
 - [大坵島 · 馬祖國家風景區觀光資訊網](https://www.matsu-nsa.gov.tw/zh-TW/topics/10)
 - [東湧燈塔 · 東引鄉東湧燈塔｜Matsu eTravel](https://etravel.matsu.gov.tw/trip/465efa9e-a2f7-11ee-9a18-06ce46275b65)
 - [鐵堡 · 馬祖國家風景區觀光資訊網](https://www.matsu-nsa.gov.tw/zh-TW/attractions/1474)
+
+## 首頁平面字標
+
+首頁的 `public/media/wordmark.svg` 使用 [justfont 的 jf open 粉圓 2.1](https://github.com/justfont/open-huninn-font/releases/tag/v2.1)（SIL Open Font License 1.1）製作「台灣遊樂園」五字的向量輪廓，逐字配置顏色與角度，另繪愛心和星光。網站使用靜態 SVG，不需載入外部字型。

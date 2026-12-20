@@ -94,7 +94,7 @@ main > * {
     0 10px 15px #055e8640;
 }
 .logo {
-  width: min(26vw, 42vh);
+  width: min(21vw, 34vh, 320px);
   top: 3%;
   left: 2.4%;
   pointer-events: none;
@@ -497,7 +497,7 @@ header {
     left: 50%;
   }
   .logo {
-    width: min(48vw, 215px);
+    width: min(42vw, 185px);
     top: 12px;
   }
   .tools {
@@ -632,7 +632,7 @@ header {
     bottom: 0;
   }
   .logo {
-    width: 24vw;
+    width: 21vw;
   }
   nav {
     left: auto;
@@ -1009,7 +1009,7 @@ nav button[aria-current="page"] {
 @media (max-width: 700px) {
   .largeText .logo {
     top: 10px;
-    width: 43vw;
+    width: 40vw;
   }
   .largeText aside {
     top: 68px;

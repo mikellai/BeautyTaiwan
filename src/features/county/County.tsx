@@ -18,7 +18,6 @@ import {
   VolumeX,
 } from "lucide-react";
 import { isTrip, trips, type TripId, type Guide } from "../../content/trips";
-import { land } from "../../content/counties";
 import { useGame } from "../../domain/state";
 import { useJourney, empty, total } from "../../domain/journey";
 import { Dialog, Listen } from "../../components/UI";
@@ -118,10 +117,6 @@ function Scene({
       returnFocus.current = trigger ?? (document.activeElement as HTMLElement);
     stop();
     go(base + (path ? "/" + path : ""), { replace: !!page });
-  };
-  const back = () => {
-    update({ selected: land.find((a) => a.id === id)! });
-    go("/");
   };
   useEffect(() => {
     const view = port.current!;
@@ -264,7 +259,7 @@ function Scene({
         </div>
       </div>
       <div className="sceneTop">
-        <button onClick={back}>
+        <button onClick={() => go("/")}>
           <ArrowLeft />
           回地圖
         </button>
