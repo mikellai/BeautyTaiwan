@@ -1,3 +1,4 @@
+import { SpotArt } from "../../components/SpotArt";
 import { useState, useEffect, useRef } from "react";
 import { useSearchParams, useNavigate, useLocation } from "react-router-dom";
 import {
@@ -43,15 +44,7 @@ function Illustration({ entry }: { entry: Memory }) {
   return "image" in item ? (
     <img src={art("scenes/" + item.image)} alt={item.name} />
   ) : (
-    <div
-      role="img"
-      aria-label={item.name}
-      className="landscape"
-      style={{
-        backgroundImage: "url(" + art("scenes/" + id) + ")",
-        backgroundPosition: item.x + "% " + item.y + "%",
-      }}
-    />
+    <SpotArt id={id} spot={item} className="landscape" />
   );
 }
 function Album({ explore }: { explore: () => void }) {

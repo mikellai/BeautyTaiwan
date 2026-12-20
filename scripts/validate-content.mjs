@@ -22,7 +22,7 @@ assert.deepEqual(Object.keys(trips).sort(), land.map((area) => area.id).sort());
 const all = Object.values(trips);
 const placeCount = all.flatMap((t) => t.places).length;
 const foodCount = all.flatMap((t) => t.foods).length;
-assert.ok(placeCount >= 53 && foodCount >= 28);
+assert.ok(placeCount === 110 && foodCount >= 28);
 assert.equal(new Set(all.map((t) => t.game)).size, 22);
 for (const [id, trip] of Object.entries(trips)) {
   const guide = (await import("../src/content/guides/" + id + ".ts")).default;
@@ -30,7 +30,7 @@ for (const [id, trip] of Object.entries(trips)) {
   accessSync("public/media/scenes/" + id + ".webp");
   accessSync("public/media/" + trip.stamp + ".webp");
   const classic = ["taipei", "pingtung", "chiayi-county"].includes(id);
-  assert.ok(trip.places.length >= (classic ? 5 : 2));
+  assert.ok(trip.places.length === 5);
   assert.ok(trip.foods.length >= (classic ? 3 : 1));
   for (const type of ["places", "foods"]) {
     assert.deepEqual([...trip[type]].sort(), Object.keys(guide[type]).sort());
@@ -40,9 +40,10 @@ for (const [id, trip] of Object.entries(trips)) {
       );
       for (const char of item.story)
         if (/\p{Script=Han}/u.test(char)) assert.ok(reading[char], char);
-      if (type === "places")
+      if (type === "places") {
+        assert.ok(item.labelY > 0 && item.labelY < 100, item.name);
         assert.ok(item.x > 0 && item.x < 100 && item.y > 0 && item.y < 90);
-      else accessSync("public/media/scenes/" + item.image + ".webp");
+      } else accessSync("public/media/scenes/" + item.image + ".webp");
     }
   }
 }

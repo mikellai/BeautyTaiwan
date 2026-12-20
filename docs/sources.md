@@ -190,3 +190,121 @@ npm run test:e2e
 
 - [馬祖藍眼淚](https://www.matsu-nsa.gov.tw/zh-TW/topics/11)
 - [臺灣鯨豚種類與特徵](https://www.oca.gov.tw/userfiles/A47020000A/files/D1-C3-M2%20%E8%87%BA%E7%81%A3%E9%AF%A8%E8%B1%9A%E7%A8%AE%E9%A1%9E%E8%88%87%E7%89%B9%E5%BE%B5%283%29.pdf#page=2)
+
+## 五景點擴充（2026-12-20）
+
+新增 57 則導覽由本站依下列資料改寫。全景為多地合成的繪本示意，站內圖像由本專案使用內建 OpenAI imagegen 製作，未使用參考網站的圖像或錄音。見[完整提示與檔案位置](scene-prompts.md)。全景為遊戲場景，建築外觀與實際展品可能不同。朗讀沿用裝置本機國語語音。
+
+### 新北市
+
+- [野柳地質公園 · 北海岸及觀音山國家風景區管理處觀光資訊網](https://www.northguan-nsa.gov.tw/USER/article.aspx?SNo=04002756)
+- [淡水紅毛城 · 淡水紅毛城](https://www.tshs.ntpc.gov.tw/xmdoc/cont?sid=0L271521471889545285&xsmsid=0L271515544528923536)
+- [新北市立鶯歌陶瓷博物館 · 新北市立鶯歌陶瓷博物館](https://www.museum.ntpc.gov.tw/xmdoc/cont?sid=0G297836758185999261&xsmsid=0G275735901206394658)
+
+### 基隆市
+
+- [和平島地質公園 · 交通部觀光署-觀光景點](https://www.tad.gov.tw/m1.aspx?id=635&sno=0001016)
+- [國立海洋科技博物館 · 國立海洋科技博物館-常設展](https://www.nmmst.gov.tw/chhtml/contenttab/220/1598/486)
+- [白米甕砲台 · 歷史古蹟](https://travel.klcg.gov.tw/TourContent.aspx?n=7830&s=556)
+
+### 桃園市
+
+- [石門水庫 · 石門水庫行 | 桃園觀光導覽網](https://travel.tycg.gov.tw/zh-tw/travel/shihmen-reservoir-tour)
+- [永安漁港 · 永安漁港](https://drivetaiwan.thb.gov.tw/tw/cp-3-307-d5ee0-1.html)
+- [虎頭山公園 · 奧爾森林學堂](https://www.scenic.tycg.gov.tw/News_Content.aspx?n=9500&s=997271)
+
+### 新竹市
+
+- [新竹市立動物園 · 景點介紹｜新竹市觀光旅遊網](https://tourism.hccg.gov.tw/guide/attractions?item=3535)
+- [新竹火車站 · 文化部文化資產局-國家文化資產網](https://nchdb.boch.gov.tw/assets/overview/monument/19980623000001)
+- [青青草原 · 景點介紹｜新竹市觀光旅遊網](https://tourism.hccg.gov.tw/guide/attractions?item=3592)
+
+### 新竹縣
+
+- [六福村主題遊樂園 · 好玩景點](https://romantichakka.hakka.gov.tw/zh-tw/attraction/spot?a=928&id=2214)
+- [合興車站 · 國營臺灣鐵路股份有限公司](https://www.railway.gov.tw/tra-tip-web/tip/tip00H/tipH21/view?tripNo=52c93a485cfc4aba9700195bef72b147)
+- [北埔冷泉 · 北埔冷泉－參山國家風景區管理處](https://www.trimt-nsa.gov.tw/zh-tw/attraction/51/)
+
+### 苗栗縣
+
+- [飛牛牧場 · 環境教育設施場所 檢視 - 環境教育認證系統](https://neecs.moenv.gov.tw/Home/PlaceQryView?id=a8cd9f52-33cb-4d6e-9da7-70517816c754)
+- [三義木雕博物館 · 苗栗縣政府](https://www.sanyi.gov.tw/News_Content.aspx?n=3559&s=135110)
+- [勝興車站 · 交通部觀光署-觀光景點](https://www.tad.gov.tw/m1.aspx?id=C100_341&sNo=0001016)
+
+### 臺中市
+
+- [國立自然科學博物館 · 臺中市觀光旅遊網](https://travel.taichung.gov.tw/zh-tw/Attractions/Intro/418/)
+- [東豐自行車綠廊 · 臺中市觀光旅遊網](https://travel.taichung.gov.tw/zh-tw/Experience/CyclingTrip/3/%E6%9D%B1%E8%B1%90%E8%87%AA%E8%A1%8C%E8%BB%8A%E9%81%93)
+- [霧峰林家宮保第園區 · 臺中市觀光旅遊網](https://travel.taichung.gov.tw/zh-tw/Attractions/Intro/935/)
+
+### 彰化縣
+
+- [鹿港老街 · 鹿港老街-彰化縣政府](https://tourism.chcg.gov.tw/AttractionsContent.aspx?chk=a85eda86-370a-434e-b612-b04b3dc848ab&id=152&l=TW)
+- [田尾公路花園 · 田尾公路花園-彰化縣政府](https://tourism.chcg.gov.tw/AttractionsContent.aspx?chk=02d9d045-486c-4325-9d3c-a22b2aea5983&id=7)
+- [芳苑海空步道 · 芳苑海空步道-彰化縣政府](https://tourism.chcg.gov.tw/AttractionsContent.aspx?chk=c23fe166-038d-4c0b-9c13-e44354a69e3a&id=450&l=TW)
+
+### 南投縣
+
+- [溪頭自然教育園區 · 溪頭自然教育園區 | 南投旅遊網](https://travel.nantou.gov.tw/attractions/xitou-forest-recreational-center/)
+- [九族文化村 · 九族文化村 | 南投旅遊網](https://travel.nantou.gov.tw/attractions/formosan-aboriginal-culture-village/)
+- [車埕火車站 · 車埕火車站-日月潭國家風景區管理處觀光旅遊網](https://www.sunmoonlake.gov.tw/zh-tw/Attractions/Attractions?a=20&id=113)
+
+### 雲林縣
+
+- [北港朝天宮 · 北港朝天宮．迎媽祖-臺灣宗教文化地圖-臺灣宗教百景](https://taiwangods.moi.gov.tw/Religious_Culture/html/Landscape/1_0011.aspx?i=57)
+- [古坑綠色隧道 · 古坑綠色隧道 - 慢遊雲林](https://tour.yunlin.gov.tw/main/modules/MySpace/index.php?xmlid=1036755)
+- [西螺延平老街 · 活動訊息-品牌一條街](https://serv.gcis.nat.gov.tw/mainstreetbranding/map/detail/205)
+
+### 嘉義市
+
+- [射日塔 · 交通部觀光署-嘉義市](https://www.tad.gov.tw/m1.aspx?id=8990&sNo=0001117)
+- [蘭潭水庫 · 蘭潭水庫](https://www.wra.gov.tw/News_Content.aspx?n=3254&s=19380)
+- [嘉義市立博物館 · 交通部觀光署-觀光景點](https://www.tad.gov.tw/m1.aspx?id=9550&sNo=0001016)
+
+### 臺南市
+
+- [安平古堡 · 安平古堡-臺南市政府文化局古蹟營運科](https://historic.tainan.gov.tw/index.php?id=58&lang=cht&option=module&task=pageinfo)
+- [奇美博物館 · 交通部觀光署-台南市](https://www.tad.gov.tw/m1.aspx?id=2574&sNo=0001119)
+- [四草綠色隧道 · 四草綠色隧道](https://www.swcoast-nsa.gov.tw/zh-tw/attraction/details/000300)
+
+### 高雄市
+
+- [壽山動物園 · 壽山動物園打造人熊友善環境 黑熊展現豐富行為多樣姿態](https://zoo.kcg.gov.tw/zh-tw/news/66/)
+- [高雄燈塔 · 交通部觀光署-觀光景點](https://www.tad.gov.tw/m1.aspx?id=A12-00183&sNo=0001016)
+- [美濃湖 · 美濃景點](https://khh-hakkatravel.kcg.gov.tw/meinong/)
+
+### 宜蘭縣
+
+- [龜山島 · 龜山島－宜蘭勁好玩](https://travel.yilan.gov.tw/zh-tw/attraction/348/)
+- [國立傳統藝術中心宜蘭傳藝園區 · 宜蘭傳藝園區－宜蘭勁好玩](https://travel.yilan.gov.tw/zh-tw/attraction/231/)
+- [羅東林業文化園區 · 羅東林業文化園區－宜蘭勁好玩](https://travel.yilan.gov.tw/zh-tw/attraction/426/)
+
+### 花蓮縣
+
+- [鯉魚潭 · 好玩景點](https://romantichakka.hakka.gov.tw/zh-TW/attraction/Spot?a=928&id=2238)
+- [林田山林業文化園區 · 林田山林業文化園區](https://www.forest.gov.tw/0000221)
+- [石梯坪 · 石梯坪－東部海岸國家風景區觀光資訊網](https://www.eastcoast-nsa.gov.tw/zh-tw/attractions/detail/12/)
+
+### 臺東縣
+
+- [池上伯朗大道 · 交通部觀光署-台東縣](https://www.tad.gov.tw/m1.aspx?id=A12-00329&sNo=0001123)
+- [初鹿牧場 · 交通部觀光署-觀光景點](https://www.tad.gov.tw/m1.aspx?id=8227&sNo=0001016)
+- [綠島燈塔 · 綠島燈塔 | 台東觀光旅遊網](https://tour.taitung.gov.tw/zh-tw/attraction/details/377)
+
+### 澎湖縣
+
+- [澎湖跨海大橋 · 交通部觀光署-觀光景點](https://www.tad.gov.tw/m1.aspx?id=658&sNo=0001016)
+- [二崁聚落 · 交通部觀光署-觀光景點](https://www.tad.gov.tw/m1.aspx?id=11487&sNo=0001016)
+- [風櫃洞 · 交通部觀光署-觀光景點](https://www.tad.gov.tw/m1.aspx?id=2143&sNo=0001016)
+
+### 金門縣
+
+- [莒光樓 · 莒光樓](https://kinmen.travel/zh-tw/travel/attraction/389)
+- [翟山坑道 · 這裡超涼快  來金門避暑吧｜最涼金門一日遊程，這樣玩不流汗！](https://www.kinmen.travel/zh-tw/discover/tour/593)
+- [得月樓 · 得月樓](https://kinmen.travel/zh-tw/travel/attraction/654)
+
+### 連江縣
+
+- [大坵島 · 馬祖國家風景區觀光資訊網](https://www.matsu-nsa.gov.tw/zh-TW/topics/10)
+- [東湧燈塔 · 東引鄉東湧燈塔｜Matsu eTravel](https://etravel.matsu.gov.tw/trip/465efa9e-a2f7-11ee-9a18-06ce46275b65)
+- [鐵堡 · 馬祖國家風景區觀光資訊網](https://www.matsu-nsa.gov.tw/zh-TW/attractions/1474)

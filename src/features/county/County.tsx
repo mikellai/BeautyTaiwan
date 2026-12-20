@@ -1,3 +1,4 @@
+import { SpotArt } from "../../components/SpotArt";
 import { useEffect, useState, useRef, lazy, Suspense } from "react";
 import { useParams, useNavigate } from "react-router-dom";
 import {
@@ -11,16 +12,11 @@ import {
   Gamepad2,
   Heart,
   MapPin,
+  Maximize2,
   Volume2,
   VolumeX,
 } from "lucide-react";
-import {
-  isTrip,
-  trips,
-  type TripId,
-  type Guide,
-  type Spot,
-} from "../../content/trips";
+import { isTrip, trips, type TripId, type Guide } from "../../content/trips";
 import { land } from "../../content/counties";
 import { useGame } from "../../domain/state";
 import { useJourney, empty, total } from "../../domain/journey";
@@ -35,19 +31,6 @@ const Mission = lazy(() =>
 const guides = import.meta.glob<{ default: Guide }>(
   "../../content/guides/*.ts",
 );
-function Photo({ id, spot }: { id: TripId; spot: Spot }) {
-  return (
-    <div
-      className="photo"
-      role="img"
-      aria-label={spot.name + "場景插畫"}
-      style={{
-        backgroundImage: "url(" + art("scenes/" + id) + ")",
-        backgroundPosition: spot.x + "% " + spot.y + "%",
-      }}
-    />
-  );
-}
 export default function County() {
   const { id, "*": page = "" } = useParams();
   const go = useNavigate();
@@ -106,6 +89,7 @@ function Scene({
   const [award, setAward] = useState(false);
   const timer = useRef<number | undefined>(undefined);
   const returnFocus = useRef<HTMLElement | null>(null);
+  const [overview, setOverview] = useState(false);
   const port = useRef<HTMLDivElement>(null);
   const [kind, slug, extra] = page.split("/");
   const spot =
@@ -141,11 +125,7 @@ function Scene({
   useEffect(() => {
     const view = port.current!;
     view.scrollTo({
-      left:
-        trip.places.length === 2
-          ? (view.scrollWidth * guide.places[trip.places[0]].x) / 100 -
-            view.clientWidth / 2
-          : (view.scrollWidth - view.clientWidth) / 2,
+      left: (view.scrollWidth - view.clientWidth) / 2,
       behavior: "instant",
     });
   }, []);
@@ -246,13 +226,17 @@ function Scene({
                 key={key}
                 style={{
                   left: p.x + "%",
-                  top: p.y + (key === "port" ? 4 : 10) + "%",
+                  top: "min(" + p.labelY + "%, 100% - var(--label-clearance))",
                 }}
+                data-above={p.labelY < p.y || undefined}
                 className={"flag " + (seen ? "found" : "")}
                 aria-label={p.name + (seen ? "，找到了" : "")}
                 onClick={(e) => openSpot(key, e.currentTarget)}
               >
-                <span className="touchSpot" />
+                <span
+                  className="touchSpot"
+                  style={{ height: Math.abs(p.y - p.labelY) + "cqh" }}
+                />
                 {seen ? <Check /> : <MapPin />}
                 {p.short}
               </button>
@@ -279,8 +263,24 @@ function Scene({
           回地圖
         </button>
         <h1>
-          {trip.name}
-          <small>景點示意</small>
+          {missing ? (
+            trip.name
+          ) : (
+            <button
+              className="overviewButton"
+              onClick={() => {
+                stop();
+                setOverview(true);
+              }}
+              aria-haspopup="dialog"
+            >
+              {trip.name}
+              <small>
+                <Maximize2 aria-hidden="true" />
+                看全景
+              </small>
+            </button>
+          )}
         </h1>
         <button
           className="counter"
@@ -300,6 +300,15 @@ function Scene({
           {sound ? <Volume2 /> : <VolumeX />}
         </button>
       </div>
+      {overview && !page && (
+        <Dialog
+          title={trip.name + "全景"}
+          className="overview"
+          close={() => setOverview(false)}
+        >
+          <img src={art("scenes/" + id)} alt={trip.name + "景點全景插畫"} />
+        </Dialog>
+      )}
       <button className="pan left" aria-label="往左看" onClick={() => pan(-1)}>
         <ChevronLeft />
       </button>
@@ -401,7 +410,7 @@ function Scene({
                   key={key}
                   onClick={(e) => openSpot(key, e.currentTarget)}
                 >
-                  <Photo id={id} spot={guide.places[key]} />
+                  <SpotArt id={id} spot={guide.places[key]} />
                   {guide.places[key].name}
                   {v.seen.includes(key) && <Check />}
                 </button>
@@ -420,7 +429,7 @@ function Scene({
           ) : item ? (
             <div className="story">
               {spot ? (
-                <Photo id={id} spot={spot} />
+                <SpotArt id={id} spot={spot} />
               ) : (
                 <img src={art("scenes/" + food!.image)} alt={item.name} />
               )}

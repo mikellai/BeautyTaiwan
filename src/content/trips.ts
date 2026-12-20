@@ -28,7 +28,7 @@ export const trips = {
     stamp: "stamps/new-taipei",
     game: "畫天燈",
     next: "keelung",
-    places: ["jiufen", "shifen"],
+    places: ["jiufen", "shifen", "yehliu", "fort", "ceramics"],
     foods: ["taro"],
   },
   keelung: {
@@ -36,7 +36,7 @@ export const trips = {
     stamp: "stamps/keelung",
     game: "小船靠岸",
     next: "taoyuan",
-    places: ["port", "zhengbin"],
+    places: ["port", "zhengbin", "heping", "marine", "battery"],
     foods: ["fishball"],
   },
   taoyuan: {
@@ -44,7 +44,7 @@ export const trips = {
     stamp: "stamps/taoyuan",
     game: "找行李",
     next: "hsinchu-city",
-    places: ["airport", "daxi"],
+    places: ["airport", "daxi", "shimen", "yongan", "hutou"],
     foods: ["tofu"],
   },
   "hsinchu-city": {
@@ -52,7 +52,7 @@ export const trips = {
     stamp: "stamps/hsinchu-city",
     game: "拼彩窗",
     next: "hsinchu-county",
-    places: ["harbor", "glass"],
+    places: ["harbor", "glass", "zoo", "station", "grass"],
     foods: ["noodles"],
   },
   "hsinchu-county": {
@@ -60,7 +60,7 @@ export const trips = {
     stamp: "stamps/hsinchu-county",
     game: "做擂茶",
     next: "miaoli",
-    places: ["neiwan", "bridge"],
+    places: ["neiwan", "bridge", "leofoo", "hexing", "beipu"],
     foods: ["tea"],
   },
   miaoli: {
@@ -68,7 +68,7 @@ export const trips = {
     stamp: "stamps/miaoli",
     game: "採草莓",
     next: "taichung",
-    places: ["dahu", "bridge"],
+    places: ["dahu", "bridge", "ranch", "wood", "shengxing"],
     foods: ["berry"],
   },
   taichung: {
@@ -76,7 +76,7 @@ export const trips = {
     stamp: "stamps/taichung",
     game: "搖奶茶",
     next: "changhua",
-    places: ["gaomei", "opera"],
+    places: ["gaomei", "opera", "science", "bikeway", "wufeng"],
     foods: ["boba"],
   },
   changhua: {
@@ -84,7 +84,7 @@ export const trips = {
     stamp: "stamps/changhua",
     game: "轉車臺",
     next: "nantou",
-    places: ["depot", "buddha"],
+    places: ["depot", "buddha", "lukang", "tianwei", "fangyuan"],
     foods: ["bawan"],
   },
   nantou: {
@@ -92,7 +92,7 @@ export const trips = {
     stamp: "stamps/nantou",
     game: "剪羊毛",
     next: "yunlin",
-    places: ["lake", "farm"],
+    places: ["lake", "farm", "xitou", "village", "checheng"],
     foods: ["tea"],
   },
   yunlin: {
@@ -100,7 +100,7 @@ export const trips = {
     stamp: "stamps/yunlin",
     game: "學戲偶",
     next: "chiayi-city",
-    places: ["puppet", "sugar"],
+    places: ["puppet", "sugar", "chaotian", "tunnel", "xiluo"],
     foods: ["peanut"],
   },
   "chiayi-city": {
@@ -108,7 +108,7 @@ export const trips = {
     stamp: "stamps/chiayi-city",
     game: "做雞肉飯",
     next: "tainan",
-    places: ["village", "rail"],
+    places: ["village", "rail", "sun", "lantan", "museum"],
     foods: ["turkey"],
   },
   tainan: {
@@ -116,7 +116,7 @@ export const trips = {
     stamp: "stamps/tainan",
     game: "曬海鹽",
     next: "kaohsiung",
-    places: ["salt", "tower"],
+    places: ["salt", "tower", "anping", "chimei", "sicao"],
     foods: ["roll"],
   },
   kaohsiung: {
@@ -124,7 +124,7 @@ export const trips = {
     stamp: "stamps/kaohsiung",
     game: "吊貨櫃",
     next: "yilan",
-    places: ["port", "pier"],
+    places: ["port", "pier", "zoo", "lighthouse", "meinong"],
     foods: ["milk"],
   },
   yilan: {
@@ -132,7 +132,7 @@ export const trips = {
     stamp: "stamps/yilan",
     game: "種青蔥",
     next: "hualien",
-    places: ["scallion", "river"],
+    places: ["scallion", "river", "guishan", "arts", "forest"],
     foods: ["cake"],
   },
   hualien: {
@@ -140,7 +140,7 @@ export const trips = {
     stamp: "stamps/hualien",
     game: "找鯨魚",
     next: "taitung",
-    places: ["cliff", "beach"],
+    places: ["cliff", "beach", "liyu", "lintian", "shitiping"],
     foods: ["mochi"],
   },
   taitung: {
@@ -148,7 +148,7 @@ export const trips = {
     stamp: "stamps/taitung",
     game: "熱氣球",
     next: "penghu",
-    places: ["luye", "bridge"],
+    places: ["luye", "bridge", "brown", "chulu", "green"],
     foods: ["fruit"],
   },
   penghu: {
@@ -156,7 +156,7 @@ export const trips = {
     stamp: "stamps/penghu",
     game: "拼石滬",
     next: "kinmen",
-    places: ["hearts", "basalt"],
+    places: ["hearts", "basalt", "cross", "erkan", "fenggui"],
     foods: ["ice"],
   },
   kinmen: {
@@ -164,7 +164,7 @@ export const trips = {
     stamp: "stamps/kinmen",
     game: "畫風獅爺",
     next: "lienchiang",
-    places: ["village", "lion"],
+    places: ["village", "lion", "juguang", "zhaishan", "deyue"],
     foods: ["candy"],
   },
   lienchiang: {
@@ -172,7 +172,7 @@ export const trips = {
     stamp: "stamps/lienchiang",
     game: "藍眼淚",
     next: "chiayi-county",
-    places: ["qinbi", "tunnel"],
+    places: ["qinbi", "tunnel", "daqiu", "dongyong", "iron"],
     foods: ["bread"],
   },
 } as const;
@@ -186,6 +186,7 @@ export interface Spot {
   story: string;
   x: number;
   y: number;
+  labelY: number;
   source: string;
 }
 export interface Food {

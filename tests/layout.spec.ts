@@ -104,5 +104,5 @@ test("全景失敗可用清單探索，重試恢復", async ({ page: p }) => {
   await p.unroute("**/scenes/penghu.webp");
   await p.locator(".retry").click();
   await expect(p.locator(".panorama:not(.fallbackArt)")).toBeVisible();
-  await expect(p.locator(".counter")).toContainText("1 / 2");
+  await expect(p.locator(".counter")).toContainText("1 / 5");
 });
