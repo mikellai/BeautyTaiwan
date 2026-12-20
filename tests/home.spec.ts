@@ -218,3 +218,31 @@ test("瀏覽器返回首頁不重開縣市卡，重新點選仍可出發", async
   await expect(page.locator("dialog")).toHaveCount(0);
   await expect(page.locator(".card")).toHaveCount(0);
 });
+
+test("桌機離島區避開熊寶，馬祖文字可點選", async ({ page }) => {
+  const matsu = page.getByRole("button", { name: "連江縣（馬祖）" });
+  await page
+    .locator(".bear img")
+    .evaluate((img: HTMLImageElement) => img.decode());
+  for (const [width, height] of [
+    [701, 550],
+    [1024, 600],
+    [1366, 640],
+    [1280, 700],
+    [1920, 701],
+    [1440, 900],
+  ]) {
+    await page.setViewportSize({ width, height });
+    const islands = (await page.locator("aside").boundingBox())!;
+    const bear = (await page.locator(".bear").boundingBox())!;
+    expect(
+      bear.y - islands.y - islands.height,
+      width + "×" + height,
+    ).toBeGreaterThan(10);
+    const box = (await matsu.boundingBox())!;
+    await page.mouse.click(box.x + box.width / 2, box.y + box.height - 16);
+    await expect(page.locator(".card h2")).toHaveText("連江縣");
+    await page.keyboard.press("Escape");
+    await expect(page.locator(".card")).toHaveCount(0);
+  }
+});

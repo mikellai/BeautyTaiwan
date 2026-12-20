@@ -193,7 +193,7 @@ main > * {
   text-align: center;
 }
 aside {
-  top: 40%;
+  top: 32%;
   left: 3%;
   text-align: center;
   color: #134967;
@@ -483,6 +483,21 @@ header {
     top: auto;
     bottom: 4%;
     width: 310px;
+  }
+}
+/* Keep all three islands above the bear and its speech bubble on short desktop windows. */
+@media (min-width: 701px) and (min-height: 541px) and (max-height: 840px) and (orientation: landscape) {
+  aside {
+    top: min(30%, 17vw);
+    left: 2%;
+  }
+  aside div {
+    flex-direction: row;
+    gap: 8px;
+  }
+  aside button {
+    width: clamp(62px, 8vw, min(13dvh, 94px));
+    padding: 0;
   }
 }
 @media (max-width: 700px), (max-height: 540px) {
