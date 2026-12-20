@@ -533,10 +533,6 @@ header {
     border-radius: 20px;
     padding: 5px;
   }
-  nav button:nth-child(2) {
-    background: #ffaf4e;
-    color: var(--ink);
-  }
   .scale {
     right: 6px;
     padding: 0;
@@ -621,6 +617,12 @@ header {
   }
   .viewport {
     top: 90px;
+  }
+}
+/* Reserve room for the offshore controls when the map fills the phone vertically. */
+@media (max-width: 550px) and (min-height: 661px) and (min-aspect-ratio: 47/100) {
+  .viewport {
+    top: 144px;
   }
 }
 @media (max-height: 540px) and (orientation: landscape) {
@@ -944,6 +946,7 @@ main {
 }
 .largeText nav {
   display: flex;
+  flex-direction: row;
   inset: auto 0 0;
   justify-content: center;
   gap: 6px;
@@ -957,7 +960,8 @@ main {
   gap: 2px;
   padding: 4px 0;
 }
-.largeText nav button:nth-child(2) {
+nav button[aria-current="page"] {
+  color: var(--ink);
   background: #ffaf4e;
 }
 .largeText nav svg {
@@ -1056,4 +1060,37 @@ main {
 .largeText main .card {
   bottom: 80px;
   max-height: calc(100dvh - 100px);
+}
+
+/* Native dialogs make the map inert. Keep the active navigation inside the dialog. */
+main:has(dialog[open] > nav) > nav {
+  display: none;
+}
+dialog > nav {
+  position: fixed;
+}
+@media (max-width: 700px), (max-height: 540px) {
+  dialog[open]:has(> nav) {
+    --nav-space: calc(86px + env(safe-area-inset-bottom));
+    bottom: var(--nav-space);
+    max-height: calc(96dvh - var(--nav-space));
+    animation: none;
+  }
+  dialog.passportBook:has(> nav) section {
+    height: calc(95dvh - var(--nav-space));
+  }
+}
+@media (max-height: 540px) and (orientation: landscape) {
+  :root:not(.largeText) dialog[open]:has(> nav) {
+    --nav-space: 0px;
+    right: 92px;
+    width: min(640px, 100vw - 108px);
+  }
+}
+
+.largeText dialog[open]:has(> nav) {
+  --nav-space: calc(80px + env(safe-area-inset-bottom));
+  bottom: var(--nav-space);
+  max-height: calc(96dvh - var(--nav-space));
+  animation: none;
 }

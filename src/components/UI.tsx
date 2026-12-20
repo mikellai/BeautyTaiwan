@@ -8,11 +8,13 @@ export function Dialog({
   close,
   className,
   extra,
+  footer,
 }: {
   children: ReactNode;
   title: string;
   className?: string;
   extra?: ReactNode;
+  footer?: ReactNode;
   close: () => void;
 }) {
   const ref = useRef<HTMLDialogElement>(null);
@@ -47,6 +49,7 @@ export function Dialog({
         </header>
         {children}
       </section>
+      {footer}
     </dialog>
   );
 }

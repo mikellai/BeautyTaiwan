@@ -102,9 +102,12 @@ function Home() {
   const open =
     (path: string) =>
     ({ currentTarget }: { currentTarget: HTMLButtonElement }) => {
-      opener.current = currentTarget;
-      if (!a) last.current = currentTarget;
-      go(path);
+      const switching = pathname === "/find" || pathname === "/passport";
+      if (!switching) {
+        opener.current = currentTarget;
+        if (!a) last.current = currentTarget;
+      }
+      go(path, { replace: switching });
     };
   const find = open("/find"),
     passport = open("/passport");
@@ -117,6 +120,31 @@ function Home() {
   const label = sound ? "關閉聲音" : "開啟聲音";
   const visit = a ? book[a.id] : null;
 
+  const navigation = (
+    <nav aria-label="主要導覽">
+      <button
+        aria-current={pathname === "/" ? "page" : undefined}
+        onClick={reset}
+      >
+        <Map />
+        地圖
+      </button>
+      <button
+        aria-current={pathname === "/find" ? "page" : undefined}
+        onClick={pathname === "/find" ? undefined : find}
+      >
+        <Search />
+        找縣市
+      </button>
+      <button
+        aria-current={pathname === "/passport" ? "page" : undefined}
+        onClick={pathname === "/passport" ? undefined : passport}
+      >
+        <BookOpen />
+        護照
+      </button>
+    </nav>
+  );
   return (
     <main
       style={
@@ -210,20 +238,7 @@ function Home() {
           旅行護照<b>{count} / 22</b>
         </span>
       </button>
-      <nav>
-        <button onClick={reset}>
-          <Map />
-          地圖
-        </button>
-        <button onClick={find}>
-          <Search />
-          找縣市
-        </button>
-        <button onClick={passport}>
-          <BookOpen />
-          護照
-        </button>
-      </nav>
+      {navigation}
       {a && (
         <section key={a.id} className="card" aria-label="選取縣市">
           <button className="round close" aria-label="關閉選取" onClick={reset}>
@@ -254,6 +269,7 @@ function Home() {
       {pathname === "/" && tip}
       {pathname === "/passport" && (
         <Passport
+          navigation={navigation}
           select={select}
           close={() =>
             isTrip(routeState?.from)
@@ -267,6 +283,7 @@ function Home() {
         pathname !== "/settings" &&
         pathname !== "/passport" && (
           <Dialog
+            footer={pathname === "/find" ? navigation : undefined}
             title={pathname === "/find" ? "找縣市" : "找不到這個地方"}
             close={home}
           >

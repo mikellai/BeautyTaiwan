@@ -268,9 +268,11 @@ function Stamps({ select }: { select: (a: Area) => void }) {
   );
 }
 export default function Passport({
+  navigation,
   select,
   close,
 }: {
+  navigation: React.ReactNode;
   select: (a: Area) => void;
   close: () => void;
 }) {
@@ -296,6 +298,7 @@ export default function Passport({
   return (
     <Dialog
       className="passportBook"
+      footer={navigation}
       title="旅行護照"
       close={close}
       extra={

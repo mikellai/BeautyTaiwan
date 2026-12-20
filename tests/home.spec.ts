@@ -120,3 +120,85 @@ test("放大地名與離島入口", async ({ page }) => {
     await page.keyboard.press("Escape");
   }
 });
+
+test("手機首頁的臺北市與馬祖不重疊且都能點選", async ({ browser }) => {
+  const p = await browser.newPage({ hasTouch: true, reducedMotion: "reduce" });
+  await p.goto("/");
+  const taipei = p
+    .locator(".pin")
+    .filter({ hasText: "臺北市" })
+    .locator(".plate");
+  const matsu = p.getByRole("button", { name: "連江縣（馬祖）" });
+  for (const [width, height] of [
+    [320, 568],
+    [360, 640],
+    [360, 667],
+    [371, 661],
+    [375, 667],
+    [390, 680],
+    [390, 740],
+    [390, 844],
+    [414, 736],
+    [430, 760],
+    [568, 320],
+    [667, 375],
+  ]) {
+    await p.setViewportSize({ width, height });
+    await expect(taipei).toBeVisible();
+    const a = (await taipei.boundingBox())!;
+    const b = (await matsu.boundingBox())!;
+    expect(
+      a.x >= b.x + b.width || a.y >= b.y + b.height || a.y + a.height <= b.y,
+      width + "×" + height,
+    ).toBe(true);
+    await p.touchscreen.tap(a.x + a.width / 2, a.y + a.height / 2);
+    await expect(p.locator(".card h2")).toHaveText("臺北市");
+    await p.locator(".close").tap();
+    await matsu.tap();
+    await expect(p.locator(".card h2")).toHaveText("連江縣");
+    await p.locator(".close").tap();
+  }
+  await p.close();
+});
+
+test("手機導覽只標亮目前頁面，切換、關閉及返回皆同步", async ({ browser }) => {
+  const p = await browser.newPage({ hasTouch: true, reducedMotion: "reduce" });
+  p.setDefaultTimeout(6000);
+  const nav = p.locator("nav:visible");
+  const tab = (name: string) => nav.getByRole("button", { name, exact: true });
+  const active = async (name: string) => {
+    await expect(nav).toHaveCount(1);
+    await expect(nav.locator('[aria-current="page"]')).toHaveText(name);
+    await expect(tab(name)).toHaveCSS("background-color", "rgb(255, 175, 78)");
+    await expect(nav.locator("button:not([aria-current])")).toHaveCount(2);
+    for (const other of await nav.locator("button:not([aria-current])").all())
+      await expect(other).not.toHaveCSS(
+        "background-color",
+        "rgb(255, 175, 78)",
+      );
+  };
+  for (const [width, height] of [
+    [375, 667],
+    [667, 375],
+  ]) {
+    await p.setViewportSize({ width, height });
+    await p.goto("/");
+    await active("地圖");
+    await tab("找縣市").tap();
+    await active("找縣市");
+    await tab("護照").tap();
+    await active("護照");
+    await p.locator(".bookTabs button").nth(1).tap();
+    await active("護照");
+    await tab("地圖").tap();
+    await active("地圖");
+    await tab("護照").tap();
+    await p.locator("dialog header button").tap();
+    await active("地圖");
+    await tab("找縣市").tap();
+    await active("找縣市");
+    await p.goBack();
+    await active("地圖");
+  }
+  await p.close();
+});
