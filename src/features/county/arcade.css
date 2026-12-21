@@ -1,0 +1,579 @@
+.world .arcade {
+  gap: 10px;
+  text-align: center;
+}
+.arcade .guideLine {
+  min-height: 65px;
+  line-height: 1.35;
+}
+.gameMeter,
+.gameTools,
+.wanted,
+.aimBar,
+.lanes {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+}
+.gameMeter {
+  width: 100%;
+  color: #226457;
+  font-size: 1rem;
+}
+.gameMeter b,
+.wanted {
+  border-radius: 30px;
+  background: #ffe59d;
+  color: #694120;
+  padding: 4px 12px;
+}
+.gameMeter progress {
+  flex: 1;
+  min-width: 36px;
+  width: 0;
+  appearance: none;
+  border: 0;
+  background: #e5e9de;
+  border-radius: 20px;
+  overflow: hidden;
+  height: 12px;
+}
+.gameTools {
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.gameTools button,
+.arcade .peek,
+.lanes button {
+  background: #e2f3ec;
+  color: #215b51;
+  padding: 5px 13px;
+  box-shadow: 0 3px #badbcf;
+  font-size: 1rem;
+  gap: 4px;
+}
+.arcade button[aria-pressed="true"]:not([data-cell]) {
+  background: #ffdb68;
+  color: #683918;
+  box-shadow: 0 3px #e39b43;
+}
+.playArea {
+  display: grid;
+  width: 100%;
+  justify-items: center;
+  gap: 10px;
+  grid-template-columns: minmax(0, 1fr);
+}
+.playArea[inert] {
+  pointer-events: none;
+}
+.tileBoard,
+.burrows,
+.rangeScene {
+  display: grid;
+  width: 100%;
+  position: relative;
+  border-radius: 22px;
+  isolation: isolate;
+  overflow: hidden;
+  background-size: cover;
+  background-position: center;
+  box-shadow:
+    0 4px #c6834e,
+    0 8px 12px #99642633;
+  margin-bottom: 5px;
+}
+.tileBoard {
+  aspect-ratio: 1.6;
+  background: #ffefc9;
+  border: 4px solid #e9a662;
+}
+.arcade .tileBoard button,
+.arcade .burrows button {
+  min-width: 0;
+  min-height: 0;
+  border-radius: 0;
+  padding: 0;
+  position: relative;
+  touch-action: none;
+  scale: 1;
+  translate: none;
+  box-shadow: inset 0 0 0 1px #fffcf2;
+}
+.tileBoard button:not(:disabled) {
+  cursor: grab;
+}
+.tileBoard button.fixed {
+  box-shadow: none;
+}
+.fixed svg {
+  position: absolute;
+  right: 3px;
+  top: 3px;
+  color: white;
+  background: #128265;
+  border-radius: 50%;
+  width: 20px;
+  height: 20px;
+  padding: 2px;
+}
+.playArea[inert] .fixed svg {
+  display: none;
+}
+.arcade .tileBoard button[aria-pressed="true"],
+.arcade .playArea button.clue,
+.arcade .tileBoard button:focus-visible,
+.arcade .burrows button:focus-visible {
+  outline: 4px solid #ffcb27;
+  outline-offset: -5px;
+  z-index: 1;
+  box-shadow: inset 0 0 0 6px #a05a22;
+}
+.arcade .tileBoard button[aria-pressed="true"] {
+  outline-color: #56efff;
+  box-shadow: inset 0 0 0 6px #005b93;
+  filter: brightness(1.12);
+}
+.arcade .playArea button:focus-visible {
+  outline-color: var(--blue);
+}
+.preview,
+.tileBoard img,
+.shelves img,
+.burrows img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  user-select: none;
+  object-fit: contain;
+}
+.tileBoard .preview {
+  object-fit: fill;
+  z-index: 2;
+}
+.match .tileBoard {
+  aspect-ratio: 1;
+  width: min(100%, max(270px, 48dvh), 425px);
+  gap: 3px;
+  padding: 4px;
+  background: #448f9a;
+  border-color: #216879;
+}
+.match .tileBoard button {
+  background: linear-gradient(#fffef1, #ffeccc);
+  border-radius: 20%;
+  box-shadow: inset 0 -4px #cba56b55;
+}
+.match .tileBoard img {
+  padding: 7%;
+  filter: drop-shadow(0 3px 1px #78441635);
+}
+.match .tileBoard .fall {
+  animation: tileFall 0.19s ease-out;
+}
+@keyframes tileFall {
+  from {
+    transform: translateY(-95%);
+  }
+}
+.match .tileBoard .vanish img {
+  animation: vanish 0.25s 0.12s both;
+}
+@keyframes vanish {
+  40% {
+    scale: 1.15;
+  }
+  100% {
+    opacity: 0;
+    scale: 0.1;
+    rotate: 30deg;
+  }
+}
+.combo,
+.aimHint {
+  background: #ffe889;
+  color: #824018;
+  padding: 4px 14px;
+  border-radius: 22px;
+}
+.combo {
+  position: absolute;
+  inset: 42% auto auto 50%;
+  translate: -50%;
+  pointer-events: none;
+}
+.wanted img {
+  height: 42px;
+  width: 42px;
+  object-fit: contain;
+}
+.burrows {
+  aspect-ratio: 1.25;
+  max-width: 490px;
+  grid-template-columns: repeat(3, 1fr);
+  padding: 2%;
+  gap: 2%;
+}
+.arcade .burrows button {
+  background: none;
+  box-shadow: none;
+  border-radius: 30%;
+  touch-action: manipulation;
+}
+.burrows button:before,
+.burrows span {
+  content: "";
+  position: absolute;
+  inset: auto 8% 6%;
+  height: 35%;
+  background: radial-gradient(ellipse at 50% 0, #3b221b, #925632);
+  box-shadow:
+    0 0 0 5px #edba6c,
+    0 6px 0 5px #99562f;
+  border-radius: 50%;
+}
+.hualien .burrows button:before {
+  background: #17718d;
+  box-shadow:
+    0 0 0 5px #acf8ff,
+    0 6px 0 5px #219abf;
+}
+.burrows span {
+  height: 94%;
+  border-radius: 0 0 50% 50% / 0 0 18% 18%;
+  overflow: hidden;
+  background: none;
+  box-shadow: none;
+}
+.burrows img {
+  animation: emerge 0.2s ease-out;
+  filter: drop-shadow(0 3px 2px #2c190b44);
+}
+@keyframes emerge {
+  from {
+    transform: translateY(100%);
+  }
+}
+.rangeScene {
+  width: min(100%, max(230px, 42dvh), 400px);
+  aspect-ratio: 1;
+  border: 5px solid #ecab58;
+}
+.bull,
+.sight,
+.hoop {
+  position: absolute;
+  translate: -50% -50%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+}
+.bull {
+  background: radial-gradient(
+    circle closest-side,
+    #f4494c 0 25%,
+    #fff3bd 26% 28%,
+    #ffc734 29% 59%,
+    #fff7ec 60% 62%,
+    #13adbe 63% 96%,
+    white 97%
+  );
+  box-shadow:
+    inset 0 -6px 8px #00477750,
+    0 6px #1a647b,
+    0 10px 20px #00455866;
+}
+.dartLogo {
+  position: absolute;
+  bottom: 4%;
+  left: 3%;
+  width: 17%;
+  height: 19%;
+  object-fit: contain;
+  filter: drop-shadow(0 3px 2px #0d395d88);
+}
+.sight {
+  display: grid;
+  place-items: center;
+  color: #14244e;
+  filter: drop-shadow(0 1px white) drop-shadow(0 -1px white);
+}
+.sight svg {
+  width: 40px;
+  height: 40px;
+}
+.struck {
+  background: #fd6d36;
+  color: white;
+  width: 14px;
+  animation: strike 0.23s;
+}
+.sight svg.toyDart {
+  position: absolute;
+  width: 64px;
+  height: 64px;
+  bottom: -1px;
+  left: -1px;
+}
+@keyframes strike {
+  from {
+    scale: 3;
+  }
+}
+.ring .rangeScene {
+  aspect-ratio: 1.34;
+  width: min(100%, 425px);
+}
+.shelves {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  padding: 0 0 4%;
+  background: #48221033;
+}
+.shelves div {
+  position: relative;
+  border-bottom: 8px solid #edab65;
+  box-shadow: 0 4px #974e2d;
+}
+.shelves img {
+  padding: 4%;
+  filter: brightness(0.82);
+}
+.shelves .prizeToy img {
+  filter: drop-shadow(0 0 4px #ffe02f) drop-shadow(0 0 3px #fff);
+  scale: 1.1;
+}
+.prizeToy:before {
+  content: "";
+  position: absolute;
+  inset: 3% 10%;
+  background: #fff5bd;
+  border: 4px dashed #ff991b;
+  border-radius: 45%;
+}
+.hoop {
+  border: 6px solid #ff4b2f;
+  box-shadow:
+    0 3px #a33224,
+    inset 0 2px white,
+    0 -2px white;
+  width: 30%;
+  aspect-ratio: 3;
+}
+.thrown {
+  animation: throwRing 0.52s ease-out;
+}
+@keyframes throwRing {
+  0% {
+    top: 96%;
+    scale: 1.3;
+  }
+  55% {
+    transform: translateY(-120%) rotate(12deg);
+  }
+}
+.lanes button {
+  min-width: 68px;
+}
+.aimBar {
+  width: min(100%, 450px);
+  gap: 16px;
+}
+.aimBar label {
+  flex: 1;
+  font-size: 1rem;
+  color: #266557;
+}
+.track {
+  display: block;
+  position: relative;
+  height: 14px;
+  margin: 7px 12px 12px;
+  border-radius: 20px;
+  background: #efd5a8;
+  box-shadow: inset 0 2px 4px #66350344;
+}
+.track i {
+  position: absolute;
+  inset-block: 0;
+  background: #22bd85;
+  border-radius: 12px;
+}
+.track input {
+  margin: 0;
+  position: absolute;
+  left: -12px;
+  top: -17px;
+  width: calc(100% + 24px);
+  height: 48px;
+  appearance: none;
+  background: transparent;
+  opacity: 1;
+  cursor: pointer;
+}
+.track input:disabled {
+  cursor: default;
+}
+.track input::-webkit-slider-thumb {
+  appearance: none;
+  width: 24px;
+  height: 28px;
+  border: 3px solid white;
+  background: #f87332;
+  border-radius: 50%;
+  box-shadow: 0 2px 4px #70361988;
+}
+.track input::-moz-range-thumb {
+  width: 18px;
+  height: 22px;
+  border: 3px solid white;
+  background: #f87332;
+  border-radius: 50%;
+  box-shadow: 0 2px 4px #70361988;
+}
+@media (max-width: 450px) {
+  .gameTools button {
+    padding: 4px 9px;
+  }
+  .aimBar .primary {
+    padding: 5px 12px;
+    font-size: 1rem;
+  }
+  .gameMeter {
+    gap: 6px;
+  }
+  .arcade .guideLine {
+    font-size: 1rem;
+  }
+}
+@media (max-width: 366px) {
+  .gameTools button svg {
+    display: none;
+  }
+  .gameTools button {
+    padding-inline: 7px;
+  }
+  .world .arcade,
+  .playArea {
+    gap: 7px;
+  }
+}
+
+.gameMeter progress::-webkit-progress-bar {
+  background: #e5e9de;
+}
+.gameMeter progress::-webkit-progress-value {
+  background: #20b68d;
+  border-radius: 20px;
+}
+.gameMeter progress::-moz-progress-bar {
+  background: #20b68d;
+  border-radius: 20px;
+}
+.arcade .guideLine img {
+  height: 65px;
+  object-fit: contain;
+}
+.arcade .guideLine span {
+  min-width: 0;
+}
+.arcade .tileBoard {
+  min-height: 150px;
+}
+@media (max-width: 366px) {
+  .world dialog:has(.arcade) {
+    max-width: 96vw;
+    max-height: 97dvh;
+  }
+  .world dialog:has(.arcade) section {
+    padding: 0 9px 12px;
+  }
+  .arcade .guideLine img {
+    display: none;
+  }
+  .arcade .guideLine {
+    min-height: 48px;
+  }
+  .ring .rangeScene {
+    width: min(100%, 220px);
+  }
+  .dart .rangeScene {
+    width: min(100%, 212px);
+  }
+  .arcade .gameMeter b {
+    padding: 1px 8px;
+  }
+  .match .tileBoard {
+    gap: 2px;
+    padding: 2px;
+    border-width: 3px;
+  }
+  .arcade .gameTools {
+    gap: 4px;
+  }
+}
+@media (max-height: 550px) and (min-width: 600px) {
+  html:not(.largeText) .world dialog:has(.arcade) {
+    width: min(96vw, 850px);
+    max-width: 96vw;
+    max-height: 97dvh;
+  }
+  html:not(.largeText) .world dialog:has(.arcade) section {
+    padding: 0 12px 10px;
+  }
+  html:not(.largeText) .world dialog:has(.arcade) header {
+    padding: 2px 0;
+  }
+  html:not(.largeText) .world .arcade {
+    grid-template-columns: minmax(270px, 1.1fr) minmax(240px, 1fr);
+    gap: 5px 14px;
+    align-items: center;
+  }
+  html:not(.largeText) .arcade .playArea {
+    display: contents;
+  }
+  html:not(.largeText)
+    .arcade
+    :is(
+      .gameMeter,
+      .guideLine,
+      .gameTools,
+      .peek,
+      .aimBar,
+      .lanes,
+      .aimHint,
+      .wanted
+    ),
+  html:not(.largeText) .arcade > button {
+    grid-column: 2;
+  }
+  html:not(.largeText) .arcade :is(.rangeScene, .burrows, .tileBoard) {
+    grid-column: 1;
+    grid-row: 1/9;
+    max-height: calc(97dvh - 79px);
+  }
+  html:not(.largeText) .arcade .guideLine img,
+  .arcade .gameTools button svg {
+    display: none;
+  }
+  .arcade .guideLine {
+    min-height: 48px;
+    font-size: 1rem;
+  }
+  .arcade .gameTools button,
+  .arcade .aimBar button {
+    font-size: 1rem;
+    padding: 5px 8px;
+  }
+  .arcade .gameTools {
+    gap: 4px;
+  }
+  html:not(.largeText) .dart .rangeScene {
+    width: min(100%, calc(97dvh - 79px));
+  }
+  html:not(.largeText) .match .tileBoard {
+    min-height: 270px;
+  }
+}

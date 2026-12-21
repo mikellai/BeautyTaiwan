@@ -2,7 +2,8 @@ export const trips = {
   "chiayi-county": {
     name: "嘉義縣",
     stamp: "train",
-    game: "接鐵軌",
+    game: "森林拼圖",
+    mode: "puzzle",
     next: "taipei",
     places: ["forest", "street", "bridge", "museum", "port"],
     foods: ["tea", "lunch", "oyster"],
@@ -10,7 +11,8 @@ export const trips = {
   taipei: {
     name: "臺北市",
     stamp: "tower",
-    game: "比高低",
+    game: "天際飛鏢",
+    mode: "dart",
     next: "pingtung",
     places: ["tower", "zoo", "cable", "hill", "market"],
     foods: ["noodle", "bun", "egg"],
@@ -18,7 +20,8 @@ export const trips = {
   pingtung: {
     name: "屏東縣",
     stamp: "turtle",
-    game: "海底攝影",
+    game: "海洋三消",
+    mode: "match",
     next: "new-taipei",
     places: ["park", "light", "aquarium", "island", "bay"],
     foods: ["pork", "shrimp", "cocoa"],
@@ -26,7 +29,8 @@ export const trips = {
   "new-taipei": {
     name: "新北市",
     stamp: "stamps/new-taipei",
-    game: "畫天燈",
+    game: "山城拼圖",
+    mode: "puzzle",
     next: "keelung",
     places: ["jiufen", "shifen", "yehliu", "fort", "ceramics"],
     foods: ["taro"],
@@ -34,7 +38,8 @@ export const trips = {
   keelung: {
     name: "基隆市",
     stamp: "stamps/keelung",
-    game: "小船靠岸",
+    game: "漁港套圈",
+    mode: "ring",
     next: "taoyuan",
     places: ["port", "zhengbin", "heping", "marine", "battery"],
     foods: ["fishball"],
@@ -42,7 +47,8 @@ export const trips = {
   taoyuan: {
     name: "桃園市",
     stamp: "stamps/taoyuan",
-    game: "找行李",
+    game: "飛行飛鏢",
+    mode: "dart",
     next: "hsinchu-city",
     places: ["airport", "daxi", "shimen", "yongan", "hutou"],
     foods: ["tofu"],
@@ -50,7 +56,8 @@ export const trips = {
   "hsinchu-city": {
     name: "新竹市",
     stamp: "stamps/hsinchu-city",
-    game: "拼彩窗",
+    game: "彩窗三消",
+    mode: "match",
     next: "hsinchu-county",
     places: ["harbor", "glass", "zoo", "station", "grass"],
     foods: ["noodles"],
@@ -58,7 +65,8 @@ export const trips = {
   "hsinchu-county": {
     name: "新竹縣",
     stamp: "stamps/hsinchu-county",
-    game: "做擂茶",
+    game: "茶園套圈",
+    mode: "ring",
     next: "miaoli",
     places: ["neiwan", "bridge", "leofoo", "hexing", "beipu"],
     foods: ["tea"],
@@ -66,7 +74,8 @@ export const trips = {
   miaoli: {
     name: "苗栗縣",
     stamp: "stamps/miaoli",
-    game: "採草莓",
+    game: "草莓冒冒",
+    mode: "pop",
     next: "taichung",
     places: ["dahu", "bridge", "ranch", "wood", "shengxing"],
     foods: ["berry"],
@@ -74,7 +83,8 @@ export const trips = {
   taichung: {
     name: "臺中市",
     stamp: "stamps/taichung",
-    game: "搖奶茶",
+    game: "珍奶三消",
+    mode: "match",
     next: "changhua",
     places: ["gaomei", "opera", "science", "bikeway", "wufeng"],
     foods: ["boba"],
@@ -82,7 +92,8 @@ export const trips = {
   changhua: {
     name: "彰化縣",
     stamp: "stamps/changhua",
-    game: "轉車臺",
+    game: "鐵道拼圖",
+    mode: "puzzle",
     next: "nantou",
     places: ["depot", "buddha", "lukang", "tianwei", "fangyuan"],
     foods: ["bawan"],
@@ -90,7 +101,8 @@ export const trips = {
   nantou: {
     name: "南投縣",
     stamp: "stamps/nantou",
-    game: "剪羊毛",
+    game: "羊咩躲貓",
+    mode: "pop",
     next: "yunlin",
     places: ["lake", "farm", "xitou", "village", "checheng"],
     foods: ["tea"],
@@ -98,7 +110,8 @@ export const trips = {
   yunlin: {
     name: "雲林縣",
     stamp: "stamps/yunlin",
-    game: "學戲偶",
+    game: "戲偶套圈",
+    mode: "ring",
     next: "chiayi-city",
     places: ["puppet", "sugar", "chaotian", "tunnel", "xiluo"],
     foods: ["peanut"],
@@ -106,7 +119,8 @@ export const trips = {
   "chiayi-city": {
     name: "嘉義市",
     stamp: "stamps/chiayi-city",
-    game: "做雞肉飯",
+    game: "美食三消",
+    mode: "match",
     next: "tainan",
     places: ["village", "rail", "sun", "lantan", "museum"],
     foods: ["turkey"],
@@ -114,7 +128,8 @@ export const trips = {
   tainan: {
     name: "臺南市",
     stamp: "stamps/tainan",
-    game: "曬海鹽",
+    game: "古都拼圖",
+    mode: "puzzle",
     next: "kaohsiung",
     places: ["salt", "tower", "anping", "chimei", "sicao"],
     foods: ["roll"],
@@ -122,7 +137,8 @@ export const trips = {
   kaohsiung: {
     name: "高雄市",
     stamp: "stamps/kaohsiung",
-    game: "吊貨櫃",
+    game: "港都飛鏢",
+    mode: "dart",
     next: "yilan",
     places: ["port", "pier", "zoo", "lighthouse", "meinong"],
     foods: ["milk"],
@@ -130,7 +146,8 @@ export const trips = {
   yilan: {
     name: "宜蘭縣",
     stamp: "stamps/yilan",
-    game: "種青蔥",
+    game: "蔥田快手",
+    mode: "pop",
     next: "hualien",
     places: ["scallion", "river", "guishan", "arts", "forest"],
     foods: ["cake"],
@@ -138,7 +155,8 @@ export const trips = {
   hualien: {
     name: "花蓮縣",
     stamp: "stamps/hualien",
-    game: "找鯨魚",
+    game: "鯨魚冒冒",
+    mode: "pop",
     next: "taitung",
     places: ["cliff", "beach", "liyu", "lintian", "shitiping"],
     foods: ["mochi"],
@@ -146,7 +164,8 @@ export const trips = {
   taitung: {
     name: "臺東縣",
     stamp: "stamps/taitung",
-    game: "熱氣球",
+    game: "氣球飛鏢",
+    mode: "dart",
     next: "penghu",
     places: ["luye", "bridge", "brown", "chulu", "green"],
     foods: ["fruit"],
@@ -154,7 +173,8 @@ export const trips = {
   penghu: {
     name: "澎湖縣",
     stamp: "stamps/penghu",
-    game: "拼石滬",
+    game: "石滬拼圖",
+    mode: "puzzle",
     next: "kinmen",
     places: ["hearts", "basalt", "cross", "erkan", "fenggui"],
     foods: ["ice"],
@@ -162,7 +182,8 @@ export const trips = {
   kinmen: {
     name: "金門縣",
     stamp: "stamps/kinmen",
-    game: "畫風獅爺",
+    game: "風獅套圈",
+    mode: "ring",
     next: "lienchiang",
     places: ["village", "lion", "juguang", "zhaishan", "deyue"],
     foods: ["candy"],
@@ -170,7 +191,8 @@ export const trips = {
   lienchiang: {
     name: "連江縣",
     stamp: "stamps/lienchiang",
-    game: "藍眼淚",
+    game: "海浪三消",
+    mode: "match",
     next: "chiayi-county",
     places: ["qinbi", "tunnel", "daqiu", "dongyong", "iron"],
     foods: ["bread"],

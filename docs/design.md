@@ -25,9 +25,9 @@
 
 | 場景 | 桌機 | 手機 | 小遊戲 |
 |---|---|---|---|
-| 嘉義縣 | [森林鐵道](screens/chiayi-county-1440.webp) | [景點卡](screens/chiayi-county-390.webp) | [接鐵軌](screens/chiayi-county-390-game.webp) |
-| 臺北市 | [城市天際線](screens/taipei-1440.webp) | [景點卡](screens/taipei-390.webp) | [比高低](screens/taipei-390-game.webp) |
-| 屏東縣 | [海岸](screens/pingtung-1440.webp) | [景點卡](screens/pingtung-390.webp) | [海底攝影](screens/pingtung-390-game.webp) |
+| 嘉義縣 | [森林鐵道](screens/chiayi-county-1440.webp) | [景點卡](screens/chiayi-county-390.webp) | [森林拼圖](screens/chiayi-county-390-game.webp) |
+| 臺北市 | [城市天際線](screens/taipei-1440.webp) | [景點卡](screens/taipei-390.webp) | [天際飛鏢](screens/taipei-390-game.webp) |
+| 屏東縣 | [海岸](screens/pingtung-1440.webp) | [景點卡](screens/pingtung-390.webp) | [海洋三消](screens/pingtung-390-game.webp) |
 
 遠景、中景和近景在全景插畫內構圖，另疊加蒸汽、海龜、海鳥、景點按鈕和任務條。手機一次顯示一張景點卡，可左右滑動或按箭頭翻頁，點開故事才會計入探索進度。點縣市名稱上的「看全景」可顯示完整插畫，不疊加景點標籤。關閉後保留原有捲動位置與探索進度。點地標或「看清單」開啟探索卡，已讀地點改為勾選標示。「野餐籃」可收藏及重讀美食。注音預設開啟，可在卡片內切換。各地的進度及印章接入首頁、旅行護照和全島成就。
 
@@ -48,26 +48,28 @@
 
 每個縣市包含五個景點。以下 19 張全景採前後兩排的配置，讓小朋友在同一幅繪本裡尋找五個地標。探索卡、景點清單與護照從同一張全景依各景點的中心取景，減少重複下載。[插畫製作紀錄](scene-prompts.md)列出風格參考與構圖提示。
 
+每個縣市有兩關，點「重來」只重置目前這關。手動瞄準和慢慢找適合想自己控制節奏的小朋友。開啟減少動態會自動採用這兩個選項。遊戲不倒數、不扣分。
+
 以下為 Chromium 實際操作時的截圖。點選縣市可在本機進入場景。
 
 |縣市|桌機|手機|任務|
 |---|---|---|---|
-|[新北市](http://127.0.0.1:5173/#/county/new-taipei)|[全景](screens/new-taipei-1440.webp)|[探索](screens/new-taipei-390.webp)|[畫天燈](screens/new-taipei-390-game.webp)|
-|[基隆市](http://127.0.0.1:5173/#/county/keelung)|[全景](screens/keelung-1440.webp)|[探索](screens/keelung-390.webp)|[小船靠岸](screens/keelung-390-game.webp)|
-|[桃園市](http://127.0.0.1:5173/#/county/taoyuan)|[全景](screens/taoyuan-1440.webp)|[探索](screens/taoyuan-390.webp)|[找行李](screens/taoyuan-390-game.webp)|
-|[新竹市](http://127.0.0.1:5173/#/county/hsinchu-city)|[全景](screens/hsinchu-city-1440.webp)|[探索](screens/hsinchu-city-390.webp)|[拼彩窗](screens/hsinchu-city-390-game.webp)|
-|[新竹縣](http://127.0.0.1:5173/#/county/hsinchu-county)|[全景](screens/hsinchu-county-1440.webp)|[探索](screens/hsinchu-county-390.webp)|[做擂茶](screens/hsinchu-county-390-game.webp)|
-|[苗栗縣](http://127.0.0.1:5173/#/county/miaoli)|[全景](screens/miaoli-1440.webp)|[探索](screens/miaoli-390.webp)|[採草莓](screens/miaoli-390-game.webp)|
-|[臺中市](http://127.0.0.1:5173/#/county/taichung)|[全景](screens/taichung-1440.webp)|[探索](screens/taichung-390.webp)|[搖奶茶](screens/taichung-390-game.webp)|
-|[彰化縣](http://127.0.0.1:5173/#/county/changhua)|[全景](screens/changhua-1440.webp)|[探索](screens/changhua-390.webp)|[轉車臺](screens/changhua-390-game.webp)|
-|[南投縣](http://127.0.0.1:5173/#/county/nantou)|[全景](screens/nantou-1440.webp)|[探索](screens/nantou-390.webp)|[剪羊毛](screens/nantou-390-game.webp)|
-|[雲林縣](http://127.0.0.1:5173/#/county/yunlin)|[全景](screens/yunlin-1440.webp)|[探索](screens/yunlin-390.webp)|[學戲偶](screens/yunlin-390-game.webp)|
-|[嘉義市](http://127.0.0.1:5173/#/county/chiayi-city)|[全景](screens/chiayi-city-1440.webp)|[探索](screens/chiayi-city-390.webp)|[做雞肉飯](screens/chiayi-city-390-game.webp)|
-|[臺南市](http://127.0.0.1:5173/#/county/tainan)|[全景](screens/tainan-1440.webp)|[探索](screens/tainan-390.webp)|[曬海鹽](screens/tainan-390-game.webp)|
-|[高雄市](http://127.0.0.1:5173/#/county/kaohsiung)|[全景](screens/kaohsiung-1440.webp)|[探索](screens/kaohsiung-390.webp)|[吊貨櫃](screens/kaohsiung-390-game.webp)|
-|[宜蘭縣](http://127.0.0.1:5173/#/county/yilan)|[全景](screens/yilan-1440.webp)|[探索](screens/yilan-390.webp)|[種青蔥](screens/yilan-390-game.webp)|
-|[花蓮縣](http://127.0.0.1:5173/#/county/hualien)|[全景](screens/hualien-1440.webp)|[探索](screens/hualien-390.webp)|[找鯨魚](screens/hualien-390-game.webp)|
-|[臺東縣](http://127.0.0.1:5173/#/county/taitung)|[全景](screens/taitung-1440.webp)|[探索](screens/taitung-390.webp)|[熱氣球](screens/taitung-390-game.webp)|
-|[澎湖縣](http://127.0.0.1:5173/#/county/penghu)|[全景](screens/penghu-1440.webp)|[探索](screens/penghu-390.webp)|[拼石滬](screens/penghu-390-game.webp)|
-|[金門縣](http://127.0.0.1:5173/#/county/kinmen)|[全景](screens/kinmen-1440.webp)|[探索](screens/kinmen-390.webp)|[畫風獅爺](screens/kinmen-390-game.webp)|
-|[連江縣](http://127.0.0.1:5173/#/county/lienchiang)|[全景](screens/lienchiang-1440.webp)|[探索](screens/lienchiang-390.webp)|[藍眼淚](screens/lienchiang-390-game.webp)|
+|[新北市](http://127.0.0.1:5173/#/county/new-taipei)|[全景](screens/new-taipei-1440.webp)|[探索](screens/new-taipei-390.webp)|[山城拼圖](screens/new-taipei-390-game.webp)|
+|[基隆市](http://127.0.0.1:5173/#/county/keelung)|[全景](screens/keelung-1440.webp)|[探索](screens/keelung-390.webp)|[漁港套圈](screens/keelung-390-game.webp)|
+|[桃園市](http://127.0.0.1:5173/#/county/taoyuan)|[全景](screens/taoyuan-1440.webp)|[探索](screens/taoyuan-390.webp)|[飛行飛鏢](screens/taoyuan-390-game.webp)|
+|[新竹市](http://127.0.0.1:5173/#/county/hsinchu-city)|[全景](screens/hsinchu-city-1440.webp)|[探索](screens/hsinchu-city-390.webp)|[彩窗三消](screens/hsinchu-city-390-game.webp)|
+|[新竹縣](http://127.0.0.1:5173/#/county/hsinchu-county)|[全景](screens/hsinchu-county-1440.webp)|[探索](screens/hsinchu-county-390.webp)|[茶園套圈](screens/hsinchu-county-390-game.webp)|
+|[苗栗縣](http://127.0.0.1:5173/#/county/miaoli)|[全景](screens/miaoli-1440.webp)|[探索](screens/miaoli-390.webp)|[草莓冒冒](screens/miaoli-390-game.webp)|
+|[臺中市](http://127.0.0.1:5173/#/county/taichung)|[全景](screens/taichung-1440.webp)|[探索](screens/taichung-390.webp)|[珍奶三消](screens/taichung-390-game.webp)|
+|[彰化縣](http://127.0.0.1:5173/#/county/changhua)|[全景](screens/changhua-1440.webp)|[探索](screens/changhua-390.webp)|[鐵道拼圖](screens/changhua-390-game.webp)|
+|[南投縣](http://127.0.0.1:5173/#/county/nantou)|[全景](screens/nantou-1440.webp)|[探索](screens/nantou-390.webp)|[羊咩躲貓](screens/nantou-390-game.webp)|
+|[雲林縣](http://127.0.0.1:5173/#/county/yunlin)|[全景](screens/yunlin-1440.webp)|[探索](screens/yunlin-390.webp)|[戲偶套圈](screens/yunlin-390-game.webp)|
+|[嘉義市](http://127.0.0.1:5173/#/county/chiayi-city)|[全景](screens/chiayi-city-1440.webp)|[探索](screens/chiayi-city-390.webp)|[美食三消](screens/chiayi-city-390-game.webp)|
+|[臺南市](http://127.0.0.1:5173/#/county/tainan)|[全景](screens/tainan-1440.webp)|[探索](screens/tainan-390.webp)|[古都拼圖](screens/tainan-390-game.webp)|
+|[高雄市](http://127.0.0.1:5173/#/county/kaohsiung)|[全景](screens/kaohsiung-1440.webp)|[探索](screens/kaohsiung-390.webp)|[港都飛鏢](screens/kaohsiung-390-game.webp)|
+|[宜蘭縣](http://127.0.0.1:5173/#/county/yilan)|[全景](screens/yilan-1440.webp)|[探索](screens/yilan-390.webp)|[蔥田快手](screens/yilan-390-game.webp)|
+|[花蓮縣](http://127.0.0.1:5173/#/county/hualien)|[全景](screens/hualien-1440.webp)|[探索](screens/hualien-390.webp)|[鯨魚冒冒](screens/hualien-390-game.webp)|
+|[臺東縣](http://127.0.0.1:5173/#/county/taitung)|[全景](screens/taitung-1440.webp)|[探索](screens/taitung-390.webp)|[氣球飛鏢](screens/taitung-390-game.webp)|
+|[澎湖縣](http://127.0.0.1:5173/#/county/penghu)|[全景](screens/penghu-1440.webp)|[探索](screens/penghu-390.webp)|[石滬拼圖](screens/penghu-390-game.webp)|
+|[金門縣](http://127.0.0.1:5173/#/county/kinmen)|[全景](screens/kinmen-1440.webp)|[探索](screens/kinmen-390.webp)|[風獅套圈](screens/kinmen-390-game.webp)|
+|[連江縣](http://127.0.0.1:5173/#/county/lienchiang)|[全景](screens/lienchiang-1440.webp)|[探索](screens/lienchiang-390.webp)|[海浪三消](screens/lienchiang-390-game.webp)|

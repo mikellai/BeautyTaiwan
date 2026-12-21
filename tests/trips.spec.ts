@@ -1,27 +1,9 @@
 import { test, expect, type Page } from "@playwright/test";
 import { trips } from "../src/content/trips";
 const demo = ["chiayi-county", "taipei", "pingtung"] as const;
-type TripId = (typeof demo)[number];
+import { win } from "./arcade";
 const button = (p: Page, name: string) =>
   p.getByRole("button", { name, exact: true });
-async function win(p: Page, id: TripId) {
-  const sequence = {
-    "chiayi-county": [
-      "直立軌",
-      "缺口1",
-      "重來",
-      "直軌",
-      "缺口1",
-      "彎軌",
-      "缺口2",
-      "發車",
-    ],
-    taipei: ["台北 101", "重來", "矮樓", "高樓", "台北 101"],
-    pingtung: ["拍下螃蟹", "重來", "拍下海龜", "拍下小丑魚", "拍下螃蟹"],
-  };
-  for (const name of sequence[id]) await button(p, name).click();
-  await expect(p.locator(".prize")).toBeVisible();
-}
 for (const id of demo) {
   test(id + " 探索、收藏、遊戲與護照", async ({ page: p }) => {
     await p.goto("/#/county/" + id);
@@ -66,7 +48,7 @@ test("手機先玩，無效景點不計，第二個景點才蓋章", async ({ pa
   await expect(p.locator("dialog h2")).toContainText("找不到");
   await button(p, "回場景").click();
   await expect(p.locator(".counter")).toContainText("0 / 5");
-  await button(p, "接鐵軌").click();
+  await button(p, trips["chiayi-county"].game).click();
   await win(p, "chiayi-county");
   await expect(p.locator(".seal")).toHaveCount(0);
   await button(p, "找景點").click();
@@ -79,15 +61,16 @@ test("手機先玩，無效景點不計，第二個景點才蓋章", async ({ pa
   await button(p, "去下一站").click();
   await expect(p.locator(".sceneTop h1")).toContainText("臺北市");
 });
-test("拖放軌道，發車前不發獎", async ({ page: p }) => {
+test("原圖及拖放拼片，單一步驟不發獎", async ({ page: p }) => {
   await p.goto("/#/county/chiayi-county/game");
-  await expect(button(p, "發車")).toBeDisabled();
-  await button(p, "直軌").dragTo(button(p, "缺口1"));
-  await expect(button(p, "發車")).toBeDisabled();
-  await button(p, "彎軌").dragTo(button(p, "缺口2"));
-  await expect(button(p, "發車")).toBeEnabled();
-  await button(p, "發車").click();
-  await expect(p.locator(".prize")).toBeVisible();
+  await button(p, "看原圖").click();
+  await expect(p.locator(".preview")).toBeVisible();
+  await button(p, "繼續拼").click();
+  await button(p, "提示").click();
+  const cells = p.locator(".tileBoard .clue");
+  await cells.first().dragTo(cells.last());
+  await expect(p.locator(".fixed")).toHaveCount(1);
+  await expect(p.locator(".prize")).toHaveCount(0);
 });
 test("無語音、停用儲存仍可閱讀", async ({ page: p }) => {
   await p.addInitScript(() => {
@@ -122,16 +105,8 @@ test("鍵盤選擇與重試，三地的卡片可直連", async ({ page: p }) => 
     }
     await button(p, trip.game).focus();
     await p.keyboard.press("Enter");
-    const names =
-      id === "taipei"
-        ? ["高樓", "重來", "矮樓", "高樓", "台北 101"]
-        : id === "pingtung"
-          ? ["拍下海龜", "拍下小丑魚", "拍下螃蟹"]
-          : ["直軌", "缺口1", "彎軌", "缺口2", "發車"];
-    for (const name of names) {
-      await button(p, name).focus();
-      await p.keyboard.press("Space");
-    }
+    await button(p, "重來").press("Enter");
+    await win(p, id);
     await expect(p.locator(".seal")).toBeVisible();
     await p.keyboard.press("Escape");
   }

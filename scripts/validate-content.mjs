@@ -63,7 +63,7 @@ for (const a of land) {
 for (const badge of ["first", "five", "islands", "all"])
   accessSync("public/media/awards/" + badge + ".webp");
 console.log("已確認 22 枚印章圖樣和 4 枚徽章");
-import { tasks } from "../src/content/tasks.ts";
+
 assert.equal(new Set(Object.values(trips).map((t) => t.stamp)).size, 22);
 const visited = new Set();
 let next = "taipei";
@@ -73,9 +73,10 @@ for (let i = 0; i < 22; i++) {
   next = trips[next].next;
 }
 assert.equal(next, "taipei");
-for (const [id, task] of Object.entries(tasks)) {
-  assert.ok(trips[id] && task.hint);
-  if (task.steps)
-    for (const [, art] of task.steps)
-      accessSync("public/media/" + art + ".webp");
-}
+assert.deepEqual(
+  new Set(Object.values(trips).map((t) => t.mode)),
+  new Set(["puzzle", "pop", "match", "dart", "ring"]),
+);
+for (const icon of ["star", "shell", "sun", "milk", "unripe"])
+  accessSync("public/media/games/" + icon + ".webp");
+console.log("已驗證 22 個遊戲名稱、五種玩法及共用圖案");

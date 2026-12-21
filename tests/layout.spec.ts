@@ -85,9 +85,9 @@ for (const [width, height] of [
         await p.goto("/#/settings");
         await fits(p, ".option");
         await p.goto("/#/county/kinmen/game");
-        await fits(p, ".painting");
-        await p.getByRole("button", { name: "披肩" }).click();
-        await p.getByRole("button", { name: "復原" }).click();
+        await fits(p, ".mission");
+        await p.getByRole("button", { name: "提示" }).click();
+        await p.getByRole("button", { name: "重來" }).click();
         await p.goto("/#/");
       }
     },
